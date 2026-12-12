@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="COMPASS 62" />
-  <title>COMPASS 62 — TOEIC &amp; ECL 全62例文・語彙・派生語・イディオムSRS</title>
+  <title>COMPASS 62 — ECL &amp; TOEIC 全62例文・語彙・派生語・イディオムSRS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,10 +29,10 @@
       overscroll-behavior-y: none;
     }
     .pt-safe {
-      padding-top: max(12px, var(--safe-top));
+      padding-top: max(10px, var(--safe-top));
     }
     .pb-safe-nav {
-      padding-bottom: calc(78px + var(--safe-bottom));
+      padding-bottom: calc(84px + var(--safe-bottom));
     }
     .nav-bottom {
       padding-bottom: max(8px, var(--safe-bottom));
@@ -53,21 +53,21 @@
       scrollbar-width: none;
     }
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-in {
-      animation: fadeSlideUp 0.2s ease-out forwards;
+      animation: fadeSlideUp 0.18s ease-out forwards;
     }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-200 selection:text-sky-950">
 
-  <!-- Top Aviation / Compass Header -->
+  <!-- Sticky Aviation / Compass Header -->
   <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md pt-safe">
-    <div class="max-w-2xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+    <div class="max-w-2xl mx-auto px-3.5 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Compass Emblem SVG (No Brain Icons) -->
+        <!-- Compass Emblem SVG -->
         <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center shrink-0">
           <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="9.5" />
@@ -78,28 +78,28 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-[11px] font-extrabold tracking-widest uppercase text-sky-400">COMPASS 62</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700 font-bold">iKnow! SRS</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700 font-bold">ECL / TOEIC</span>
           </div>
-          <h1 class="text-xs sm:text-sm font-bold truncate text-slate-100">TOEIC &amp; ECL 全62例文・語彙・イディオム</h1>
+          <h1 class="text-xs sm:text-sm font-bold truncate text-slate-100">全62例文・語彙・派生語・イディオムSRS</h1>
         </div>
       </div>
 
       <!-- Audio Controls: US/UK Accent & Speed -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-accent" onclick="toggleAccent()" class="touch-btn px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-extrabold text-sky-300" title="英語アクセント切替">
+        <button id="btn-accent" onclick="toggleAccent()" class="touch-btn px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-extrabold text-sky-300">
           <span id="accent-label">US</span>
         </button>
-        <button id="btn-rate" onclick="cycleRate()" class="touch-btn px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-extrabold text-amber-300" title="再生速度切替">
+        <button id="btn-rate" onclick="cycleRate()" class="touch-btn px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-extrabold text-amber-300">
           <span id="rate-label">1.0x</span>
         </button>
       </div>
     </div>
 
-    <!-- Compact Mastery Progress Strip -->
-    <div class="bg-slate-950/80 px-3.5 py-1.5 border-t border-slate-800">
+    <!-- Compact Mastery Progress Bar -->
+    <div class="bg-slate-950/85 px-3.5 py-1.5 border-t border-slate-800">
       <div class="max-w-2xl mx-auto flex items-center justify-between text-[11px] text-slate-300 mb-1">
         <span>総合習熟度: <strong id="header-mastery-pct" class="text-sky-400">0%</strong> (<span id="header-mastered-count">0</span>/<span id="header-total-count">0</span>習得)</span>
-        <span>今日の要復習: <strong id="header-due-count" class="text-amber-400">0</strong>件</span>
+        <span>要復習: <strong id="header-due-count" class="text-amber-400">0</strong>件</span>
       </div>
       <div class="max-w-2xl mx-auto w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
         <div id="header-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
@@ -107,173 +107,133 @@
     </div>
   </header>
 
-  <!-- Main Content Container -->
+  <!-- Main Content -->
   <main class="max-w-2xl mx-auto px-3 pt-3 pb-safe-nav">
 
-    <!-- ==================== TAB 1: SRS REVIEW & STUDY ==================== -->
+    <!-- Global Scope Filter Bar (Shared across Tabs 1, 2, 3) -->
+    <div id="global-filter-bar" class="bg-white rounded-2xl p-3 shadow-xs border border-slate-200/90 space-y-2 mb-3">
+      <!-- Type Filter -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <span class="text-[11px] font-extrabold text-slate-400 shrink-0 mr-0.5">種別:</span>
+        <button onclick="setFilterType('all')" data-ftype="all" class="ftype-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-900 text-white">すべて</button>
+        <button onclick="setFilterType('core')" data-ftype="core" class="ftype-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">基本見出し語</button>
+        <button onclick="setFilterType('deriv')" data-ftype="deriv" class="ftype-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">派生・関連語</button>
+        <button onclick="setFilterType('idiom')" data-ftype="idiom" class="ftype-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">イディオム・熟語</button>
+      </div>
+      <!-- Section Filter -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <span class="text-[11px] font-extrabold text-slate-400 shrink-0 mr-0.5">範囲:</span>
+        <button onclick="setFilterSec(0)" data-fsec="0" class="fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-sky-600 text-white">ALL (1-62)</button>
+        <button onclick="setFilterSec(1)" data-fsec="1" class="fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 1 (1-9)</button>
+        <button onclick="setFilterSec(2)" data-fsec="2" class="fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 2 (10-21)</button>
+        <button onclick="setFilterSec(3)" data-fsec="3" class="fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 3 (22-35)</button>
+        <button onclick="setFilterSec(4)" data-fsec="4" class="fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 4 (36-45)</button>
+        <button onclick="setFilterSec(5)" data-fsec="5" class="fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 5 (46-62)</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: SRS REVIEW (FLASHCARD) ==================== -->
     <section id="view-srs" class="space-y-3 animate-in">
-      <!-- Filter & Mode Control Card -->
-      <div class="bg-white rounded-2xl p-3 shadow-xs border border-slate-200/90 space-y-2.5">
-        <!-- Row 1: Category Filter -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <span class="text-[11px] font-extrabold text-slate-400 shrink-0 mr-0.5">種別:</span>
-          <button onclick="setFilterType('all')" data-ftype="all" class="ftype-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-900 text-white">すべて</button>
-          <button onclick="setFilterType('core')" data-ftype="core" class="ftype-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">基本見出し語</button>
-          <button onclick="setFilterType('deriv')" data-ftype="deriv" class="ftype-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">派生・混同語</button>
-          <button onclick="setFilterType('idiom')" data-ftype="idiom" class="ftype-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">イディオム・熟語</button>
-        </div>
-
-        <!-- Row 2: Section Filter -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <span class="text-[11px] font-extrabold text-slate-400 shrink-0 mr-0.5">範囲:</span>
-          <button onclick="setFilterSec(0)" data-fsec="0" class="fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-sky-600 text-white">ALL (1-62)</button>
-          <button onclick="setFilterSec(1)" data-fsec="1" class="fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 1 (1-9)</button>
-          <button onclick="setFilterSec(2)" data-fsec="2" class="fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 2 (10-21)</button>
-          <button onclick="setFilterSec(3)" data-fsec="3" class="fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 3 (22-35)</button>
-          <button onclick="setFilterSec(4)" data-fsec="4" class="fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 4 (36-45)</button>
-          <button onclick="setFilterSec(5)" data-fsec="5" class="fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 5 (46-62)</button>
-        </div>
-
-        <!-- Row 3: Study Mode Tabs -->
-        <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-slate-100">
-          <button onclick="setStudyMode('flashcard')" id="mode-flashcard" class="touch-btn py-2 px-2 rounded-xl text-xs font-extrabold bg-sky-50 text-sky-700 border-2 border-sky-500">
-            カード復習
-          </button>
-          <button onclick="setStudyMode('quiz')" id="mode-quiz" class="touch-btn py-2 px-2 rounded-xl text-xs font-bold bg-slate-50 text-slate-600 border border-slate-200">
-            4択クイズ
-          </button>
-          <button onclick="setStudyMode('typing')" id="mode-typing" class="touch-btn py-2 px-2 rounded-xl text-xs font-bold bg-slate-50 text-slate-600 border border-slate-200">
-            聴解・スペル
-          </button>
-        </div>
-
-        <!-- Row 4: 4-Choice Quiz Sub-Mode Selector (Visible when quiz mode is active) -->
-        <div id="quiz-submode-bar" class="hidden pt-1.5 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <span class="text-[11px] font-extrabold text-sky-700 shrink-0 mr-0.5">出題形式:</span>
-          <button onclick="setQuizSubMode('en2ja')" data-qsub="en2ja" class="qsub-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-extrabold shrink-0 bg-sky-600 text-white">英→日（意味当て）</button>
-          <button onclick="setQuizSubMode('ja2en')" data-qsub="ja2en" class="qsub-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">日→英（英語当て）</button>
-          <button onclick="setQuizSubMode('cloze')" data-qsub="cloze" class="qsub-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">例文穴埋め</button>
-        </div>
-      </div>
-
-      <!-- Active Study Card Stage -->
-      <div id="study-stage" class="bg-white rounded-3xl shadow-md border border-slate-200/90 overflow-hidden">
-        <!-- Dynamically rendered by JS -->
-      </div>
+      <div id="srs-stage" class="bg-white rounded-3xl shadow-md border border-slate-200/90 overflow-hidden"></div>
     </section>
 
-    <!-- ==================== TAB 2: ALL 62 SENTENCES READER ==================== -->
-    <section id="view-sentences" class="hidden space-y-3 animate-in">
+    <!-- ==================== TAB 2: 4-CHOICE TEST (STRICT SEPARATION) ==================== -->
+    <section id="view-quiz" class="hidden space-y-3 animate-in">
+      <!-- 3 Sub-Modes Bar -->
+      <div class="bg-white rounded-2xl p-2.5 shadow-xs border border-slate-200 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <span class="text-[11px] font-extrabold text-sky-700 shrink-0 mr-0.5">出題形式:</span>
+        <button onclick="setQuizSubMode('en2ja')" data-qsub="en2ja" class="qsub-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 bg-sky-600 text-white">英→日（意味当て）</button>
+        <button onclick="setQuizSubMode('ja2en')" data-qsub="ja2en" class="qsub-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">日→英（英語当て）</button>
+        <button onclick="setQuizSubMode('cloze')" data-qsub="cloze" class="qsub-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">例文穴埋め</button>
+      </div>
+
+      <div id="quiz-stage" class="bg-white rounded-3xl shadow-md border border-slate-200/90 overflow-hidden"></div>
+    </section>
+
+    <!-- ==================== TAB 3: LISTENING & SPELLING ==================== -->
+    <section id="view-typing" class="hidden space-y-3 animate-in">
+      <div id="typing-stage" class="bg-white rounded-3xl shadow-md border border-slate-200/90 overflow-hidden"></div>
+    </section>
+
+    <!-- ==================== TAB 4: ALL 62 SENTENCES & MASTER INDEX ==================== -->
+    <section id="view-library" class="hidden space-y-3 animate-in">
+      <!-- Sub-navigation inside Tab 4 -->
       <div class="bg-white rounded-2xl p-3 shadow-xs border border-slate-200 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm font-extrabold text-slate-900">全62例文 精読＆文法・TOEIC/ECL解説</h2>
-          <button onclick="toggleAllTranslations()" id="btn-toggle-all-ja" class="touch-btn px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">
-            和訳 表示/隠す
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="setLibSubTab('sentences')" id="lib-btn-sentences" class="touch-btn py-2 px-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white">
+            全62例文精読
+          </button>
+          <button onclick="setLibSubTab('dict')" id="lib-btn-dict" class="touch-btn py-2 px-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">
+            語彙・熟語一覧
+          </button>
+          <button onclick="setLibSubTab('stats')" id="lib-btn-stats" class="touch-btn py-2 px-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">
+            SRS進捗管理
           </button>
         </div>
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button onclick="setSentenceSec(0)" data-ssec="0" class="ssec-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-900 text-white">全62文</button>
-          <button onclick="setSentenceSec(1)" data-ssec="1" class="ssec-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 1 (1-9)</button>
-          <button onclick="setSentenceSec(2)" data-ssec="2" class="ssec-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 2 (10-21)</button>
-          <button onclick="setSentenceSec(3)" data-ssec="3" class="ssec-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 3 (22-35)</button>
-          <button onclick="setSentenceSec(4)" data-ssec="4" class="ssec-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 4 (36-45)</button>
-          <button onclick="setSentenceSec(5)" data-ssec="5" class="ssec-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 5 (46-62)</button>
-        </div>
-      </div>
 
-      <div id="sentences-list" class="space-y-3">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: DICTIONARY & INDEX ==================== -->
-    <section id="view-dict" class="hidden space-y-3 animate-in">
-      <div class="bg-white rounded-2xl p-3 shadow-xs border border-slate-200 space-y-2.5 sticky top-[86px] z-20">
-        <div class="relative">
-          <input id="dict-search" type="search" oninput="renderDictionary()" placeholder="単語・派生語・イディオム・日本語の意味で検索..." class="w-full h-11 pl-9 pr-3 rounded-xl bg-slate-100 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-sky-500" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
-          </svg>
-        </div>
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button onclick="setDictType('all')" data-dtype="all" class="dtype-btn touch-btn px-3 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-900 text-white">すべて</button>
-          <button onclick="setDictType('core')" data-dtype="core" class="dtype-btn touch-btn px-3 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">基本見出し語</button>
-          <button onclick="setDictType('deriv')" data-dtype="deriv" class="dtype-btn touch-btn px-3 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">派生・混同語</button>
-          <button onclick="setDictType('idiom')" data-dtype="idiom" class="dtype-btn touch-btn px-3 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">イディオム・熟語</button>
-          <button onclick="setDictType('weak')" data-dtype="weak" class="dtype-btn touch-btn px-3 py-1 rounded-xl text-xs font-bold shrink-0 bg-rose-50 text-rose-700 border border-rose-200">未習得・苦手</button>
-        </div>
-      </div>
-
-      <div id="dict-count-label" class="text-xs font-bold text-slate-500 px-1">0件表示</div>
-      <div id="dict-list" class="space-y-2.5">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: LEARNING DATA & SETTINGS ==================== -->
-    <section id="view-stats" class="hidden space-y-3 animate-in">
-      <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-4">
-        <h2 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-2">学習データ（iKnow!式 SRS進捗）</h2>
-
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="bg-sky-50 border border-sky-100 rounded-2xl p-3">
-            <div class="text-[11px] font-bold text-sky-700">総収録アイテム</div>
-            <div id="stat-total" class="text-xl font-extrabold text-slate-900 mt-0.5">0</div>
+        <!-- Controls for Sentences sub-view -->
+        <div id="lib-ctrl-sentences" class="space-y-2 pt-1 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-700">SECTION別表示 &amp; 文法/試験ポイント</span>
+            <button onclick="toggleAllTranslations()" class="touch-btn px-3 py-1 rounded-xl text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200">
+              和訳 表示/隠す
+            </button>
           </div>
-          <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3">
-            <div class="text-[11px] font-bold text-emerald-700">習得済 (80%+)</div>
-            <div id="stat-mastered" class="text-xl font-extrabold text-emerald-700 mt-0.5">0</div>
-          </div>
-          <div class="bg-amber-50 border border-amber-100 rounded-2xl p-3">
-            <div class="text-[11px] font-bold text-amber-700">今日の復習</div>
-            <div id="stat-due" class="text-xl font-extrabold text-amber-600 mt-0.5">0</div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="setSentenceSec(0)" data-ssec="0" class="ssec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-sky-600 text-white">全62文</button>
+            <button onclick="setSentenceSec(1)" data-ssec="1" class="ssec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 1 (1-9)</button>
+            <button onclick="setSentenceSec(2)" data-ssec="2" class="ssec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 2 (10-21)</button>
+            <button onclick="setSentenceSec(3)" data-ssec="3" class="ssec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 3 (22-35)</button>
+            <button onclick="setSentenceSec(4)" data-ssec="4" class="ssec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 4 (36-45)</button>
+            <button onclick="setSentenceSec(5)" data-ssec="5" class="ssec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">SEC 5 (46-62)</button>
           </div>
         </div>
 
-        <div class="space-y-2.5 pt-1">
-          <div class="text-xs font-extrabold text-slate-700">種別ごとの習熟度内訳</div>
-          <div id="stat-breakdown" class="space-y-2"></div>
-        </div>
-
-        <div class="space-y-2.5 pt-1">
-          <div class="text-xs font-extrabold text-slate-700">SECTION別 習熟度</div>
-          <div id="stat-sec-breakdown" class="space-y-2"></div>
-        </div>
-
-        <div class="pt-3 border-t border-slate-100 space-y-2">
-          <button onclick="speakText('Cleared for takeoff. Let us master all sixty-two sentences.', true)" class="touch-btn w-full py-3 rounded-xl bg-sky-600 text-white text-xs font-extrabold shadow-xs">
-            🔊 iPhone Safari 音声再生テスト
-          </button>
-          <button onclick="confirmResetProgress()" class="touch-btn w-full py-2.5 rounded-xl bg-slate-100 text-rose-600 text-xs font-bold border border-slate-200">
-            学習履歴を初期化する
-          </button>
+        <!-- Controls for Dictionary sub-view -->
+        <div id="lib-ctrl-dict" class="hidden space-y-2 pt-1 border-t border-slate-100">
+          <div class="relative">
+            <input id="dict-search" type="search" oninput="renderDictionary()" placeholder="英単語・派生語・イディオム・日本語の意味で検索..." class="w-full h-11 pl-9 pr-3 rounded-xl bg-slate-100 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-sky-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+            </svg>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="setDictType('all')" data-dtype="all" class="dtype-btn touch-btn px-3 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-900 text-white">すべて</button>
+            <button onclick="setDictType('core')" data-dtype="core" class="dtype-btn touch-btn px-3 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">基本見出し語</button>
+            <button onclick="setDictType('deriv')" data-dtype="deriv" class="dtype-btn touch-btn px-3 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">派生・関連語</button>
+            <button onclick="setDictType('idiom')" data-dtype="idiom" class="dtype-btn touch-btn px-3 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">イディオム・熟語</button>
+            <button onclick="setDictType('weak')" data-dtype="weak" class="dtype-btn touch-btn px-3 py-1 rounded-xl text-xs font-bold shrink-0 bg-rose-50 text-rose-700 border border-rose-200">未習得 (60%未満)</button>
+          </div>
         </div>
       </div>
+
+      <!-- Sub-view Containers -->
+      <div id="lib-content-sentences" class="space-y-3"></div>
+      <div id="lib-content-dict" class="hidden space-y-2.5"></div>
+      <div id="lib-content-stats" class="hidden space-y-3"></div>
     </section>
 
   </main>
 
-  <!-- Detail Modal (for Dictionary & Sentence Word/Idiom Tap) -->
+  <!-- Detail Modal (for Sentence Chips & Dictionary Items) -->
   <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-2xl max-h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in">
       <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between shrink-0">
         <span id="modal-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">詳細解説</span>
         <button onclick="closeDetailModal()" class="touch-btn px-3 py-1 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">閉じる ✕</button>
       </div>
-      <div id="modal-body" class="p-4 overflow-y-auto space-y-4">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="modal-body" class="p-4 overflow-y-auto space-y-4"></div>
     </div>
   </div>
 
-  <!-- Custom Toast Notification (No alert/confirm) -->
+  <!-- Toast Notification -->
   <div id="toast-box" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-slate-700 whitespace-nowrap"></div>
 
   <!-- Custom Confirm Modal -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
       <h3 class="text-base font-extrabold text-slate-900">学習履歴のリセット確認</h3>
-      <p class="text-xs text-slate-600 leading-relaxed">すべての単語・派生語・イディオムの習熟度（0%〜100%）とSRS復習スケジュールをリセットしますか？</p>
+      <p class="text-xs text-slate-600 leading-relaxed">すべての単語・派生語・イディオムの習熟度（0%〜100%）とSRS復習スケジュールを初期化しますか？</p>
       <div class="grid grid-cols-2 gap-2">
         <button onclick="closeConfirmModal()" class="touch-btn py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">キャンセル</button>
         <button onclick="executeResetProgress()" class="touch-btn py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">リセット実行</button>
@@ -281,32 +241,32 @@
     </div>
   </div>
 
-  <!-- Bottom Fixed Navigation Bar (iPhone One-Handed Ergonomics) -->
+  <!-- Bottom Fixed Navigation Bar (4 Tabs) -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 nav-bottom shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
     <div class="max-w-2xl mx-auto grid grid-cols-4 px-1 pt-1">
       <button onclick="switchTab('srs')" id="nav-srs" class="touch-btn flex flex-col items-center justify-center py-1 text-sky-600">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" />
+          <rect x="3" y="4" width="18" height="16" rx="3" /><path d="M7 9h10M7 13h6" />
         </svg>
         <span class="text-[10px] font-extrabold mt-0.5">SRS復習</span>
       </button>
-      <button onclick="switchTab('sentences')" id="nav-sentences" class="touch-btn flex flex-col items-center justify-center py-1 text-slate-400">
+      <button onclick="switchTab('quiz')" id="nav-quiz" class="touch-btn flex flex-col items-center justify-center py-1 text-slate-400">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M4 6h16M4 12h16M4 18h10" />
+          <circle cx="12" cy="12" r="9" /><path d="M9 12l2 2 4-4" />
         </svg>
-        <span class="text-[10px] font-bold mt-0.5">全62例文</span>
+        <span class="text-[10px] font-bold mt-0.5">4択テスト</span>
       </button>
-      <button onclick="switchTab('dict')" id="nav-dict" class="touch-btn flex flex-col items-center justify-center py-1 text-slate-400">
+      <button onclick="switchTab('typing')" id="nav-typing" class="touch-btn flex flex-col items-center justify-center py-1 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4" />
+        </svg>
+        <span class="text-[10px] font-bold mt-0.5">聴解スペル</span>
+      </button>
+      <button onclick="switchTab('library')" id="nav-library" class="touch-btn flex flex-col items-center justify-center py-1 text-slate-400">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
         </svg>
-        <span class="text-[10px] font-bold mt-0.5">単語・熟語一覧</span>
-      </button>
-      <button onclick="switchTab('stats')" id="nav-stats" class="touch-btn flex flex-col items-center justify-center py-1 text-slate-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3" />
-        </svg>
-        <span class="text-[10px] font-bold mt-0.5">学習データ</span>
+        <span class="text-[10px] font-bold mt-0.5">全62例文・一覧</span>
       </button>
     </div>
   </nav>
@@ -592,7 +552,7 @@ const SENTENCES_DATA = [
   {
     id: 39, sec: 4,
     en: "One cannot emphasize too much the potential danger of nuclear energy.",
-    ja: "核エネルギーの潜在的な危険性は、いくら強調してもし過ぎるということはない。",
+    ja: "核エネルギーの潜在的な危険性は、いくら強調しても し過ぎるということはない。",
     grammar: "cannot ~ too much「いくら〜してもし過ぎることはない」。emphasize「〜を強調する」。potential「潜在的な・将来有望な」。nuclear energy「核エネルギー」。",
     examTip: "【ECL/TOEIC重要構文】cannot ~ too much の意味の取り違え注意。強調＝ place/put emphasis on ~ も頻出。"
   },
@@ -620,7 +580,7 @@ const SENTENCES_DATA = [
   {
     id: 43, sec: 4,
     en: "Why don't you consult Starr in person? He's by far the most prominent attorney around here.",
-    ja: "スターさんに直接相談したらどうですか？この辺りでは文句なしでいちばん有名な弁護士ですよ。",
+    ja: "スターさんに直接相談したらどうですか？ この辺りでは文句なしでいちばん有名な弁護士ですよ。",
     grammar: "Why don't you do ~?「〜したらどうですか？（提案）」。consult + 人「（専門家に）相談する」（他動詞）。in person「本人と直接会って」。by far + 最上級「はるかに・文句なしで」。prominent「傑出した・著名な」。attorney「（米）弁護士」。",
     examTip: "【TOEIC語法】consult は他動詞で「専門家に相談する」（consult a doctor/lawyer）。仲間と協議するときは consult with ~。"
   },
@@ -671,7 +631,7 @@ const SENTENCES_DATA = [
   {
     id: 50, sec: 5,
     en: "My grandma strained her back when she bent down to hug my son.",
-    ja: "うちの息子を抱こうとしてかがんだときに、おばあちゃんは腰を痛めた。",
+    ja: "私の息子を抱こうとしてかがんだときに、おばあちゃんは腰を痛めた。",
     grammar: "strain「（体の一部を）痛める・無理に使う／緊張」。back「背中・腰」。bend down [over]「腰をかがめる」（bend - bent - bent）。hug「〜を抱きしめる」。",
     examTip: "【ECL】strain one's back（腰を痛める）と bend down（かがむ）の不規則変化（bent）。"
   },
@@ -762,16 +722,16 @@ const SENTENCES_DATA = [
 ];
 
 // ============================================================================
-// 2. COMPLETE VOCABULARY, DERIVATIVES / CONFUSABLES & IDIOMS DATASET
-//    Types: 'core' (基本見出し語), 'deriv' (派生・混同語), 'idiom' (イディオム・熟語)
+// 2. COMPREHENSIVE VOCABULARY, DERIVATIVES / CONFUSABLES & IDIOMS DATASET
+//    Every item has clean separated English term & Japanese meaning!
 // ============================================================================
 const VOCAB_DATA = [
   // ==================== SECTION 1 (1-9) ====================
   {
-    id: "s1_01", sec: 1, sentId: 1, type: "core",
+    id: "v001", sec: 1, sentId: 1, type: "core",
     term: "respect",
     pos: "他動詞 / 名詞",
-    meaning: "【動】〜を尊重する、〜を尊敬する 【名】尊敬、尊重、点",
+    meaning: "〜を尊重する、〜を尊敬する、尊敬、点",
     etymology: "re-（再び・何度も）+ spect（見る＝look）。軽視せずに何度も目を向けて大切に扱うことが語源。",
     examTip: "【TOEIC Part 5】respect の形容詞3兄弟（respectful「敬意を示す」、respectable「世間的にまともな・かなりの」、respective「それぞれの」）の使い分けが頻出。",
     synonyms: [
@@ -780,29 +740,43 @@ const VOCAB_DATA = [
     ],
     antonyms: [
       { word: "disregard / ignore", en: "You should never disregard safety regulations on the runway.", ja: "滑走路上の安全規則を決して無視してはならない。" },
-      { word: "despise / look down on", en: "True leaders never look down on their subordinates.", ja: "真のリーダーは決して部下を見下したりしない。" }
+      { word: "look down on", en: "True leaders never look down on their subordinates.", ja: "真のリーダーは決して部下を見下したりしない。" }
     ]
   },
   {
-    id: "s1_02", sec: 1, sentId: 1, type: "deriv",
+    id: "v002", sec: 1, sentId: 1, type: "deriv",
     term: "respectful / respectable / respective",
     pos: "形容詞（重要派生3語）",
-    meaning: "respectful：敬意を示す ／ respectable：まともな・かなりの ／ respective：それぞれの",
+    meaning: "敬意を示す／まともな・かなりの／それぞれの",
     etymology: "同じ respect から異なる接尾辞（-ful 満ちた / -able 値する / -ive 各自の）がついて意味が分化した重要3語。",
     examTip: "【TOEIC Part 5 超定番】それぞれの持ち場＝ their respective posts、かなりの金額＝ a respectable amount、礼儀正しい態度＝ a respectful attitude。",
     synonyms: [
-      { word: "courteous (respectful) / individual (respective)", en: "Please return to your respective seats before takeoff.", ja: "離陸前にそれぞれの座席にお戻りください。" }
+      { word: "courteous / individual", en: "Please return to your respective seats before takeoff.", ja: "離陸前にそれぞれの座席にお戻りください。" }
     ],
     antonyms: [
-      { word: "rude / disrespectful", en: "Interrupting the speaker is considered disrespectful.", ja: "話し手の話を遮ることは無礼だとみなされる。" }
+      { word: "disrespectful / rude", en: "Interrupting the speaker is considered disrespectful.", ja: "話し手の話を遮ることは無礼だとみなされる。" }
     ]
   },
   {
-    id: "s1_03", sec: 1, sentId: 1, type: "core",
+    id: "v003", sec: 1, sentId: 1, type: "core",
+    term: "will",
+    pos: "名詞（不可算・可算）",
+    meaning: "意志、決意、遺書",
+    etymology: "「〜したいという強い心の働き＝意志」。遺言書（a will）も「死後の意志」を表すため可算名詞として使われる。",
+    examTip: "【TOEIC】where there's a will, there's a way（意志あるところに道は開ける）。at will（思い通りに）。",
+    synonyms: [
+      { word: "determination / resolve", en: "Her strong determination helped her pass the flight exam.", ja: "彼女の強い決意が飛行試験の合格を助けた。" }
+    ],
+    antonyms: [
+      { word: "indecision / reluctance", en: "His reluctance to make a decision delayed the project.", ja: "彼がなかなか決断しなかったためプロジェクトが遅れた。" }
+    ]
+  },
+  {
+    id: "v004", sec: 1, sentId: 1, type: "core",
     term: "individual",
     pos: "名詞 / 形容詞",
-    meaning: "【名】個人 【形】個人の、個々の、個性的な",
-    etymology: "in-（否定＝not）+ divid（分ける＝divide）+ -ual。「それ以上分割できない最小単位＝個人」が原義。",
+    meaning: "個人、個人の、個々の、個性的な",
+    etymology: "in-（否定）+ divid（分ける＝divide）+ -ual。「それ以上分割できない最小単位＝個人」が原義。",
     examTip: "【TOEIC】individual（個人・個々の）↔ collective（集団の・共同の）。名詞 individuality は「個性」。",
     synonyms: [
       { word: "person / separate", en: "Each separate component is tested prior to assembly.", ja: "組み立て前に個々の部品がそれぞれ検査される。" }
@@ -812,10 +786,10 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s1_04", sec: 1, sentId: 2, type: "idiom",
+    id: "v005", sec: 1, sentId: 2, type: "idiom",
     term: "Take it easy.",
     pos: "定型イディオム",
-    meaning: "気楽にやれ、くよくよするな ／（別れの挨拶で）じゃあね、お大事に",
+    meaning: "気楽にやれ、くよくよするな、じゃあね、お大事に",
     etymology: "take（受け止める）+ it（状況）+ easy（楽に）。深刻に抱え込まず肩の力を抜く表現。",
     examTip: "【ECLリスニング会話最頻出】焦っている相手への「落ち着いて」と、別れ際の「またね・無理しないで」の2場面で出題。",
     synonyms: [
@@ -826,35 +800,35 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s1_05", sec: 1, sentId: 2, type: "core",
-    term: "assure A (that) ~",
-    pos: "他動詞・重要語法",
-    meaning: "A（人）に〜を確約する、保証する",
+    id: "v006", sec: 1, sentId: 2, type: "core",
+    term: "assure",
+    pos: "他動詞",
+    meaning: "（人）に〜を確約する、保証する、安心させる",
     etymology: "as-（〜へ）+ sure（確かな）。不安や疑念を持っている相手（人）を安心させて「確かだ」と請け合う動詞。",
-    examTip: "【TOEIC Part 5 語法】assure は必ず「人」を目的語にとります（assure you that ~）。物事を目的語にする ensure（〜を確実にする）と識別！",
+    examTip: "【TOEIC Part 5 語法】assure は必ず「人」を目的語にとります（assure you that ~）。物事を目的語にする ensure と識別！",
     synonyms: [
       { word: "promise / guarantee", en: "I can guarantee that your shipment will arrive on time.", ja: "お荷物は時間通りに到着すると保証できます。" }
     ],
     antonyms: [
-      { word: "make A doubt / alarm", en: "The sudden announcement alarmed many investors.", ja: "その突然の発表は多くの投資家を不安にさせた。" }
+      { word: "alarm / make doubt", en: "The sudden announcement alarmed many investors.", ja: "その突然の発表は多くの投資家を不安にさせた。" }
     ]
   },
   {
-    id: "s1_06", sec: 1, sentId: 2, type: "idiom",
-    term: "turn out (to be)",
+    id: "v007", sec: 1, sentId: 2, type: "idiom",
+    term: "turn out",
     pos: "句動詞・イディオム",
     meaning: "（最終的に）〜という結果になる、〜だと判明する",
     etymology: "turn（向きが変わる）+ out（外に表れる）。隠れていた結果や真相が最終的に表に出るイメージ。",
     examTip: "【TOEIC/ECL】turn out fine（うまくいく）、turn out to be true（本当だとわかる）。受動態にはしない自動詞句。",
     synonyms: [
-      { word: "prove (to be) / end up", en: "The new flight schedule proved to be much more efficient.", ja: "新しいフライトスケジュールはずっと効率的だと判明した。" }
+      { word: "prove to be / end up", en: "The new flight schedule proved to be much more efficient.", ja: "新しいフライトスケジュールはずっと効率的だと判明した。" }
     ],
     antonyms: [
       { word: "remain uncertain", en: "The outcome of the negotiation remains uncertain.", ja: "交渉の結果は依然として不確実なままだ。" }
     ]
   },
   {
-    id: "s1_07", sec: 1, sentId: 3, type: "idiom",
+    id: "v008", sec: 1, sentId: 3, type: "idiom",
     term: "let go of",
     pos: "イディオム",
     meaning: "〜を離す、〜を捨てる、手放す",
@@ -868,26 +842,68 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s1_08", sec: 1, sentId: 3, type: "core",
-    term: "outlook / attitude",
-    pos: "名詞（重要語彙）",
-    meaning: "outlook：（〜に対する）見方、人生観、見通し ／ attitude：（〜に対する）態度、姿勢",
-    etymology: "outlook＝out（外へ）+ look（見る）＝将来や人生への展望。attitude は aptitude（素質・適性）と綴り注意。",
-    examTip: "【TOEIC】economic outlook（経済見通し）、positive attitude toward work（仕事に対する前向きな態度）。",
+    id: "v009", sec: 1, sentId: 3, type: "core",
+    term: "outlook",
+    pos: "名詞",
+    meaning: "（〜に対する）見方、人生観、見通し、景色",
+    etymology: "out（外へ）+ look（見る）＝将来や人生への展望。",
+    examTip: "【TOEIC】economic outlook（経済見通し）、outlook on life（人生観）。",
     synonyms: [
-      { word: "perspective / mindset", en: "Maintaining a positive mindset helps during intense training.", ja: "厳しい訓練中は前向きな考え方を維持することが役立つ。" }
+      { word: "perspective / viewpoint", en: "Maintaining a positive perspective helps during intense training.", ja: "厳しい訓練中は前向きな視点を維持することが役立つ。" }
     ],
     antonyms: [
-      { word: "pessimism / apathy", en: "Widespread apathy among staff lowered overall morale.", ja: "スタッフ間の無関心が全体の士気を下げた。" }
+      { word: "blindness / shortsightedness", en: "Shortsightedness in planning led to a shortage of parts.", ja: "計画の先見性のなさが部品不足を招いた。" }
     ]
   },
   {
-    id: "s1_09", sec: 1, sentId: 4, type: "idiom",
+    id: "v010", sec: 1, sentId: 3, type: "core",
+    term: "maintain",
+    pos: "他動詞",
+    meaning: "〜を維持する、整備する、主張する",
+    etymology: "main（手＝hand）+ tain（保つ＝hold）。手でしっかり支え続けること。",
+    examTip: "【TOEIC】maintain equipment（機器を整備する）、maintenance（保守・整備）。",
+    synonyms: [
+      { word: "preserve / sustain", en: "Pilots must sustain a steady altitude during cruise.", ja: "パイロットは巡航中に一定の高度を維持しなければならない。" }
+    ],
+    antonyms: [
+      { word: "abandon / neglect", en: "Never neglect routine safety checks before departure.", ja: "出発前の日常安全点検を決して怠ってはならない。" }
+    ]
+  },
+  {
+    id: "v011", sec: 1, sentId: 3, type: "core",
+    term: "attitude",
+    pos: "名詞",
+    meaning: "（〜に対する）態度、姿勢、考え方",
+    etymology: "aptitude（素質・適性）と綴り・発音が似ているため混同注意。",
+    examTip: "【ECL/TOEIC】attitude to/toward ~（〜に対する態度）。",
+    synonyms: [
+      { word: "mindset / stance", en: "A cooperative mindset is essential for cockpit crew.", ja: "協力的な姿勢はコックピット乗務員に不可欠だ。" }
+    ],
+    antonyms: [
+      { word: "apathy / indifference", en: "Widespread indifference among staff lowered overall morale.", ja: "スタッフ間の無関心が全体の士気を下げた。" }
+    ]
+  },
+  {
+    id: "v012", sec: 1, sentId: 3, type: "deriv",
+    term: "aptitude",
+    pos: "名詞（混同注意語）",
+    meaning: "素質、適性、才能",
+    etymology: "apt（適切な・傾向がある）+ -itude（状態）。attitude（態度）との1文字違い識別語。",
+    examTip: "【ECL/TOEIC】aptitude test（適性検査）、have an aptitude for ~（〜の才能がある）。",
+    synonyms: [
+      { word: "talent / knack", en: "She showed a natural talent for aviation navigation early on.", ja: "彼女は早い段階から航空航法の天性の才能を示した。" }
+    ],
+    antonyms: [
+      { word: "inability / ineptitude", en: "His inability to read maps slowed down the team.", ja: "彼が地図を読めないことがチームの足を引っ張った。" }
+    ]
+  },
+  {
+    id: "v013", sec: 1, sentId: 4, type: "idiom",
     term: "regardless of",
     pos: "群前置詞・イディオム",
-    meaning: "〜にかかわらず、いかなる〜であろうとも（＝irrespective of）",
+    meaning: "〜にかかわらず、いかなる〜であろうとも",
     etymology: "regard（配慮）+ -less（ない）+ of。対象の違いを一切気にせず平等に扱うこと。",
-    examTip: "【TOEIC Part 5 最頻出】前置詞句なので後ろには名詞・動名詞を置きます（接続詞 although + SV との識別）。副詞単独の regardless（何があっても）も頻出。",
+    examTip: "【TOEIC Part 5 最頻出】前置詞句なので後ろには名詞・動名詞を置きます（＝irrespective of）。",
     synonyms: [
       { word: "irrespective of", en: "All passengers are screened equally irrespective of destination.", ja: "すべての乗客は目的地にかかわらず平等に保安検査を受ける。" }
     ],
@@ -896,40 +912,40 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s1_10", sec: 1, sentId: 5, type: "core",
-    term: "guarantee / constitution",
-    pos: "動詞・名詞 / 名詞",
-    meaning: "guarantee：〜を保証する、保証 ／ constitution：憲法、構成",
+    id: "v014", sec: 1, sentId: 4, type: "core",
+    term: "origin / gender / creed",
+    pos: "名詞（重要語彙）",
+    meaning: "origin：起源・出身 ／ gender：性別 ／ creed：信条・教義",
+    etymology: "national origin＝出身国・国籍。creed は credit（信頼）と同じ語根 cred（信じる）。",
+    examTip: "【TOEIC】country of origin（原産国）、original（最初の・独創的な）。",
+    synonyms: [
+      { word: "background / belief", en: "We welcome applicants from every background and belief.", ja: "私たちはあらゆる出身や信条の応募者を歓迎します。" }
+    ],
+    antonyms: [
+      { word: "destination / disbelief", en: "The cargo's final destination is printed on the label.", ja: "貨物の最終目的地がラベルに印刷されている。" }
+    ]
+  },
+  {
+    id: "v015", sec: 1, sentId: 5, type: "core",
+    term: "equality / guarantee / constitution",
+    pos: "名詞 / 動詞 / 名詞",
+    meaning: "equality：平等 ／ guarantee：〜を保証する ／ constitution：憲法・構成",
     etymology: "constitute（〜を構成する）から「国の基本を構成するもの＝憲法（the Constitution）」。",
-    examTip: "【TOEIC】money-back guarantee（返金保証）、constitute a major threat（大きな脅威を構成する）。",
+    examTip: "【TOEIC】money-back guarantee（返金保証）、inequality（不平等）。",
     synonyms: [
-      { word: "ensure / charter", en: "The company ensures equal opportunity for all applicants.", ja: "その会社はすべての応募者に均等な機会を保証している。" }
+      { word: "fairness / ensure", en: "The company ensures equal opportunity for all applicants.", ja: "その会社はすべての応募者に均等な機会を保証している。" }
     ],
     antonyms: [
-      { word: "violate / breach", en: "Any attempt to breach security protocols will be penalized.", ja: "セキュリティ規定に違反するいかなる試みも罰せられる。" }
+      { word: "inequality / violate", en: "Any attempt to violate security protocols will be penalized.", ja: "セキュリティ規定に違反するいかなる試みも罰せられる。" }
     ]
   },
   {
-    id: "s1_11", sec: 1, sentId: 6, type: "deriv",
-    term: "statue / stature / statute / status",
-    pos: "名詞（重要混同4語）",
-    meaning: "statue：彫像 ／ stature：身長・名声 ／ statute：法令 ／ status：地位・状況",
-    etymology: "すべて語根 stat（立つ＝stand）の仲間。立っている像＝statue、立っている高さ＝stature、立てられた法＝statute、立っている位置＝status。",
-    examTip: "【TOEIC/ECL綴り識別】current status（現在の状況）、Statue of Liberty（自由の女神像）を確実に区別しましょう。",
-    synonyms: [
-      { word: "sculpture / monument", en: "A bronze monument stands in front of the city hall.", ja: "市庁舎の前にブロンズの記念碑が立っている。" }
-    ],
-    antonyms: [
-      { word: "obscurity (vs stature)", en: "He rose from obscurity to international stature.", ja: "彼は無名の状態から国際的な名声へと上り詰めた。" }
-    ]
-  },
-  {
-    id: "s1_12", sec: 1, sentId: 6, type: "core",
-    term: "lean against / gaze at",
-    pos: "句動詞",
-    meaning: "lean against [on] ~：〜に寄り掛かる ／ gaze at ~：〜をじっと見つめる",
-    etymology: "lean on 人＝「人に頼る（rely on）」。形容詞 lean は「脂肪の少ない・引き締まった（lean meat）」。",
-    examTip: "【ECL/TOEIC】lean on ~（頼る）と stare at / gaze at ~（じっと見つめる）。",
+    id: "v016", sec: 1, sentId: 6, type: "core",
+    term: "lean / pillar / gaze",
+    pos: "動詞 / 名詞 / 動詞",
+    meaning: "lean：寄り掛かる・傾く ／ pillar：柱・支柱 ／ gaze：じっと見つめる",
+    etymology: "lean on 人＝「人に頼る（rely on）」。形容詞 lean は「脂肪の少ない・引き締まった」。",
+    examTip: "【ECL/TOEIC】lean against/on ~（寄り掛かる）、gaze at ~（じっと見つめる）。",
     synonyms: [
       { word: "rest against / stare at", en: "Passengers stared at the departure board in silence.", ja: "乗客たちは無言で出発案内板をじっと見つめていた。" }
     ],
@@ -938,39 +954,67 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s1_13", sec: 1, sentId: 7, type: "idiom",
+    id: "v017", sec: 1, sentId: 6, type: "deriv",
+    term: "statue / stature / statute / status",
+    pos: "名詞（重要混同4語）",
+    meaning: "彫像／身長・名声／法令／地位・状況",
+    etymology: "すべて語根 stat（立つ＝stand）の仲間。立っている像＝statue、高さ＝stature、立てられた法＝statute、位置＝status。",
+    examTip: "【TOEIC/ECL綴り識別】current status（現在の状況）、Statue of Liberty（自由の女神像）を確実に区別。",
+    synonyms: [
+      { word: "sculpture / monument", en: "A bronze monument stands in front of the city hall.", ja: "市庁舎の前にブロンズの記念碑が立っている。" }
+    ],
+    antonyms: [
+      { word: "obscurity", en: "He rose from obscurity to international stature.", ja: "彼は無名の状態から国際的な名声へと上り詰めた。" }
+    ]
+  },
+  {
+    id: "v018", sec: 1, sentId: 7, type: "idiom",
     term: "pass by / give off / remind A of B",
     pos: "重要イディオム3連発",
-    meaning: "pass by：そばを通り過ぎる ／ give off：〜を発する ／ remind A of B：AにBを思い出させる",
+    meaning: "そばを通り過ぎる／〜を発する／AにBを思い出させる",
     etymology: "re-（再び）+ mind（心に呼ぶ）＝remind。subtle（かすかな・微妙な）は b を発音しない。",
-    examTip: "【TOEIC/ECL鉄板】remind 人 of 物事 / remind 人 to do（〜するよう念押しする）/ remind 人 that SV。",
+    examTip: "【TOEIC/ECL鉄板】remind 人 of 物事 / remind 人 to do（〜するよう念押しする）。",
     synonyms: [
       { word: "emit / bring back memories of", en: "The engine emitted a faint smell of burning oil.", ja: "エンジンからオイルが焦げるかすかな匂いがした。" }
     ],
     antonyms: [
-      { word: "absorb / make A forget", en: "Thick curtains absorb noise from the busy street.", ja: "厚手のカーテンが賑やかな通りからの騒音を吸収する。" }
+      { word: "absorb / make forget", en: "Thick curtains absorb noise from the busy street.", ja: "厚手のカーテンが賑やかな通りからの騒音を吸収する。" }
     ]
   },
   {
-    id: "s1_14", sec: 1, sentId: 8, type: "core",
-    term: "awful vs terrific",
-    pos: "形容詞（重要対比）",
-    meaning: "awful：ひどい（＝terrible） ／ terrific：すばらしい（＝wonderful）",
-    etymology: "terrific はもともと「恐怖を起こさせるほどすごい」が転じて現代英語では「最高にすばらしい」という最上級の褒め言葉。",
-    examTip: "【ECLリスニング頻出】\"How was the flight?\" \"It was terrific!\"（最高だったよ！）を「恐ろしかった」と誤解しないこと！",
+    id: "v019", sec: 1, sentId: 7, type: "core",
+    term: "subtle / scent / perfume",
+    pos: "形容詞 / 名詞 / 名詞",
+    meaning: "subtle：かすかな・微妙な ／ scent：香り・匂い ／ perfume：香水・芳香",
+    etymology: "subtle は発音「サトゥル」（bは黙字）。odor（不快な匂い）、fragrance（芳香）。",
+    examTip: "【ECL/TOEIC】subtle difference（微妙な違い）。",
     synonyms: [
-      { word: "dreadful (awful) / superb (terrific)", en: "The crew did a superb job handling the turbulence.", ja: "乗務員は乱気流への対処ですばらしい仕事をした。" }
+      { word: "faint / fragrance", en: "There was a faint fragrance of pine trees in the air.", ja: "空気中に松の木のほのかな香りがあった。" }
     ],
     antonyms: [
-      { word: "wonderful vs atrocious", en: "The weather conditions were atrocious all morning.", ja: "午前中ずっと天候はひどい状態だった。" }
+      { word: "obvious / stench", en: "An obvious mechanical defect forced the aircraft to return.", ja: "明らかな機械的欠陥により航空機は引き返さざるを得なかった。" }
     ]
   },
   {
-    id: "s1_15", sec: 1, sentId: 9, type: "idiom",
+    id: "v020", sec: 1, sentId: 8, type: "core",
+    term: "awful / terrific",
+    pos: "形容詞（重要対比）",
+    meaning: "awful：ひどい、恐ろしい ／ terrific：すばらしい、最高の",
+    etymology: "terrific は「恐怖を起こさせるほどすごい」から転じて現代英語では「最高にすばらしい」という最上級の褒め言葉。",
+    examTip: "【ECLリスニング頻出】\"How was the flight?\" \"It was terrific!\"（最高だったよ！）を「恐ろしかった」と誤解しないこと！",
+    synonyms: [
+      { word: "dreadful / superb", en: "The crew did a superb job handling the turbulence.", ja: "乗務員は乱気流への対処ですばらしい仕事をした。" }
+    ],
+    antonyms: [
+      { word: "wonderful / atrocious", en: "The weather conditions were atrocious all morning.", ja: "午前中ずっと天候はひどい状態だった。" }
+    ]
+  },
+  {
+    id: "v021", sec: 1, sentId: 9, type: "idiom",
     term: "soaked with / stand back / take a shower",
     pos: "イディオム・重要語彙",
-    meaning: "soaked with：〜でびしょ濡れの ／ stand back：後ろに下がる ／ stink：悪臭がする",
-    etymology: "sweat（汗）と sweet（甘い）の混同注意。stand aside / step aside は「脇に寄る」、make way は「道をあける」。",
+    meaning: "〜でびしょ濡れの／後ろに下がる／シャワーを浴びる",
+    etymology: "sweat（汗）と sweet（甘い）の混同注意。stink（悪臭がする）。stand aside（脇に寄る）。",
     examTip: "【ECL会話】stand back（後ろに下がれ）は危険回避や安全アナウンスの必須表現。",
     synonyms: [
       { word: "drenched with / step back", en: "Please step back behind the yellow safety line.", ja: "黄色の安全線の後ろまでお下がりください。" }
@@ -982,10 +1026,10 @@ const VOCAB_DATA = [
 
   // ==================== SECTION 2 (10-21) ====================
   {
-    id: "s2_01", sec: 2, sentId: 10, type: "idiom",
-    term: "be beside oneself (with ~)",
+    id: "v022", sec: 2, sentId: 10, type: "idiom",
+    term: "be beside oneself",
     pos: "イディオム",
-    meaning: "（怒り・悲しみ・喜びなどで）ひどく興奮する、取り乱す",
+    meaning: "ひどく興奮する、取り乱す、我を忘れる",
     etymology: "「自分の外側に立っている＝正気を失うほど感情が高ぶっている」が直訳。",
     examTip: "【ECL慣用表現】with anger / with grief / with joy を伴って感情の極限を表します。",
     synonyms: [
@@ -996,12 +1040,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s2_02", sec: 2, sentId: 10, type: "idiom",
+    id: "v023", sec: 2, sentId: 10, type: "idiom",
     term: "tell A from B / scarcely",
     pos: "イディオム・準否定副詞",
-    meaning: "tell A from B：AをBと区別する ／ scarcely：ほとんど〜ない（＝hardly）",
-    etymology: "scarcely は否定語なので他の否定語（not など）と一緒に使いません。派生形容詞 scarce は「不足した」。",
-    examTip: "【TOEIC/ECL】tell A from B ＝ distinguish A from B ＝ tell the difference between A and B。",
+    meaning: "AをBと区別する／ほとんど〜ない",
+    etymology: "scarcely は否定語なので not と併用不可。形容詞 scarce は「不足した」。",
+    examTip: "【TOEIC/ECL】tell A from B ＝ distinguish A from B。",
     synonyms: [
       { word: "distinguish A from B / hardly", en: "We could hardly see the runway lights through the dense fog.", ja: "濃霧のせいで滑走路の誘導灯がほとんど見えなかった。" }
     ],
@@ -1010,26 +1054,40 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s2_03", sec: 2, sentId: 11, type: "core",
-    term: "combine A with B / prose / gift",
-    pos: "動詞・名詞",
-    meaning: "combine A with B：AとBを組み合わせる・両立させる ／ prose：散文（↔ verse 韻文）／ gift：（天賦の）才能",
-    etymology: "gift は「神から与えられた贈り物＝天賦の才能（talent）」。形容詞 gifted は「才能のある」。",
-    examTip: "【TOEIC】novel（名詞：小説／形容詞：斬新な）。a gift for ~（〜の才能）。",
+    id: "v024", sec: 2, sentId: 10, type: "core",
+    term: "fact / fiction",
+    pos: "名詞（対比語）",
+    meaning: "fact：事実、現実 ／ fiction：虚構、作り話、小説",
+    etymology: "in fact＝実際は。fiction は「作り話」の意味では可算、「文学の小説分野」では不可算。",
+    examTip: "【TOEIC】nonfiction（ノンフィクション・実話）、factual（事実に基づく）。",
     synonyms: [
-      { word: "integrate / talent", en: "The new software integrates scheduling with billing.", ja: "新しいソフトウェアはスケジュール管理と請求処理を統合している。" }
+      { word: "reality / fabrication", en: "The report separates verified reality from speculation.", ja: "その報告書は確認された事実と推測を分けている。" }
+    ],
+    antonyms: [
+      { word: "illusion / truth", en: "Investigators worked hard to uncover the truth.", ja: "調査官たちは真実を解明するために懸命に働いた。" }
+    ]
+  },
+  {
+    id: "v025", sec: 2, sentId: 11, type: "core",
+    term: "novel / combine / prose / gift / poetry / publish",
+    pos: "名詞・動詞（重要語彙）",
+    meaning: "novel：小説・斬新な ／ combine：結合する ／ prose：散文 ／ gift：才能 ／ poetry：詩 ／ publish：出版する",
+    etymology: "gift は「天から与えられた才能」。prose（散文）↔ verse（韻文）。",
+    examTip: "【TOEIC】novel idea（斬新なアイデア）、combine A with B（AとBを融合させる）。",
+    synonyms: [
+      { word: "integrate / talent / release", en: "The new software integrates scheduling with billing.", ja: "新しいソフトウェアはスケジュール管理と請求処理を統合している。" }
     ],
     antonyms: [
       { word: "separate / verse", en: "Shakespeare wrote many of his plays in dramatic verse.", ja: "シェイクスピアは戯曲の多くを劇的な韻文で書いた。" }
     ]
   },
   {
-    id: "s2_04", sec: 2, sentId: 12, type: "idiom",
+    id: "v026", sec: 2, sentId: 12, type: "idiom",
     term: "up-to-date / come out",
     pos: "形容詞 / 句動詞",
-    meaning: "up-to-date：最新の（↔ out-of-date / outdated）／ come out：出版される、発売される、明るみに出る",
-    etymology: "come out は自動詞句なので受動態にしません（○ came out / ○ was published）。",
-    examTip: "【TOEIC】keep records up-to-date（記録を最新に保つ）。edition（版）と editorial（社説）。",
+    meaning: "最新の／出版される、発売される、明るみに出る",
+    etymology: "come out は自動詞句なので受動態にしません（○ came out / ○ was published）。edition（版）、encyclopedia（百科事典）。",
+    examTip: "【TOEIC】keep records up-to-date（記録を最新に保つ）。",
     synonyms: [
       { word: "latest / be released", en: "The latest version of the flight manual was released yesterday.", ja: "飛行マニュアルの最新版が昨日発行された。" }
     ],
@@ -1038,11 +1096,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s2_05", sec: 2, sentId: 13, type: "deriv",
-    term: "tale vs tail / plain vs plane / fairy vs fairly",
+    id: "v027", sec: 2, sentId: 13, type: "deriv",
+    term: "tale / tail / plain / plane / fairy / fairly",
     pos: "同音異義語・混同注意語",
-    meaning: "tale：物語（tail 尾）／ plain：平易な・平野（plane 飛行機）／ fairy：妖精（fairly かなり・公正に）",
-    etymology: "fascinating（人を魅了する・おもしろい）と translate A from B into C（AをBからCに翻訳する）もセットで定着。",
+    meaning: "物語／尾／平易な・平野／飛行機／妖精／かなり・公正に",
+    etymology: "fascinating（人を魅了する・おもしろい）、translate A from B into C（AをBからCに翻訳する）。",
     examTip: "【ECLリスニング】同音異義語の文脈聞き分け、および plain English（平易な英語）。",
     synonyms: [
       { word: "captivating / straightforward", en: "The manual is written in straightforward, easy-to-follow language.", ja: "そのマニュアルは平易で分かりやすい言葉で書かれている。" }
@@ -1052,11 +1110,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s2_06", sec: 2, sentId: 14, type: "core",
-    term: "passage / quote / fable",
-    pos: "名詞 / 動詞",
-    meaning: "passage：（文章の）一節、通路、経過 ／ quote：〜を引用する ／ fable：寓話",
-    etymology: "well-known（有名な＝renowned / celebrated）↔ obscure / unknown（無名の）。",
+    id: "v028", sec: 2, sentId: 14, type: "core",
+    term: "following / passage / quote / well-known / fable",
+    pos: "名詞・動詞・形容詞",
+    meaning: "following：以下の ／ passage：一節・通路 ／ quote：引用する ／ well-known：有名な ／ fable：寓話",
+    etymology: "well-known（有名な＝renowned）↔ obscure（無名の）。",
     examTip: "【TOEIC Part 7】passage（文章・パッセージ）と quote（引用・見積もり金額）のビジネス用法。",
     synonyms: [
       { word: "excerpt / cite", en: "The speaker cited several statistics from the annual report.", ja: "講演者は年次報告書からいくつかの統計を引用した。" }
@@ -1066,11 +1124,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s2_07", sec: 2, sentId: 15, type: "idiom",
-    term: "be familiar with / contemporary / next to nothing",
-    pos: "イディオム・形容詞",
-    meaning: "be familiar with ~：〜をよく知っている ／ contemporary：現代の・同時代の ／ next to nothing：ほとんど〜ない",
-    etymology: "next to（〜のすぐ隣＝ほとんど）+ nothing（ゼロ）。literature（文学）→ literary（文学の・文語の）。",
+    id: "v029", sec: 2, sentId: 15, type: "idiom",
+    term: "be familiar with / contemporary / literature / next to nothing",
+    pos: "イディオム・重要語彙",
+    meaning: "〜をよく知っている／現代の・同時代の／文学／ほとんど〜ない",
+    etymology: "next to（〜のすぐ隣＝ほとんど）+ nothing（ゼロ）。",
     examTip: "【TOEIC】be familiar with + 物事（〜に詳しい）vs be familiar to + 人（〜に知られている）。",
     synonyms: [
       { word: "be acquainted with / modern", en: "All crew members must be acquainted with emergency procedures.", ja: "すべての乗務員は緊急時の手順を熟知していなければならない。" }
@@ -1080,24 +1138,24 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s2_08", sec: 2, sentId: 16, type: "deriv",
-    term: "confuse A with B / curve vs curb vs carve",
+    id: "v030", sec: 2, sentId: 16, type: "deriv",
+    term: "at times / confuse / curve / curb / carve",
     pos: "イディオム・混同注意語",
-    meaning: "confuse A with B：AとBを混同する ／ curve：曲線・カーブ ／ curb：縁石・抑制する ／ carve：彫る・切り分ける",
-    etymology: "at times（たまに・時々＝occasionally / from time to time）。",
+    meaning: "時々／混同する／曲線・カーブ／縁石・抑制する／彫る・切り分ける",
+    etymology: "at times＝occasionally / from time to time。confuse A with B＝AとBを混同する。",
     examTip: "【ECL/TOEIC】curve（曲線）vs curb（インフレ等を抑制する）vs carve（彫刻する）の綴りと発音。",
     synonyms: [
-      { word: "mix A up with B / occasionally", en: "People occasionally mix up the two similar-sounding acronyms.", ja: "人々は時々その似た響きの2つの頭字語を取り違える。" }
+      { word: "occasionally / mix up", en: "People occasionally mix up the two similar-sounding acronyms.", ja: "人々は時々その似た響きの2つの頭字語を取り違える。" }
     ],
     antonyms: [
-      { word: "differentiate A from B / constantly", en: "Experienced controllers easily differentiate similar call signs.", ja: "熟練した管制官は似たコールサインを容易に識別する。" }
+      { word: "constantly / differentiate", en: "Experienced controllers easily differentiate similar call signs.", ja: "熟練した管制官は似たコールサインを容易に識別する。" }
     ]
   },
   {
-    id: "s2_09", sec: 2, sentId: 17, type: "idiom",
-    term: "more or less / pronunciation / correct",
+    id: "v031", sec: 2, sentId: 17, type: "idiom",
+    term: "more or less / shy / pronunciation / correct",
     pos: "イディオム・重要語彙",
-    meaning: "more or less：だいたい、多かれ少なかれ ／ pronunciation：発音 ／ correct：正しい（collect 集める）",
+    meaning: "だいたい・多かれ少なかれ／恥ずかしがりの／発音／正しい",
     etymology: "動詞 pronounce は o と u があるが、名詞 pronunciation は nun となり o が抜ける綴り注意語。",
     examTip: "【TOEIC/ECL】more or less（ほぼ・だいたい＝roughly / approximately）。",
     synonyms: [
@@ -1108,24 +1166,24 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s2_10", sec: 2, sentId: 18, type: "idiom",
-    term: "those who ~ / be eager to do / tip",
-    pos: "定型構文・イディオム",
-    meaning: "those who ~：〜する人々 ／ be eager to do：しきりに〜したがっている ／ tip：役立つ情報・ヒント・先端",
-    etymology: "article（記事・品物・条項）、contain（含む・鎮める）、vocabulary（語彙＝不可算）。",
+    id: "v032", sec: 2, sentId: 18, type: "idiom",
+    term: "those who ~ / be eager to do / article / contain / tip / vocabulary",
+    pos: "定型構文・重要語彙",
+    meaning: "〜する人々／しきりに〜したがっている／記事・品物／含む／役立つ情報／語彙",
+    etymology: "vocabulary（語彙全体）は不可算名詞（a large vocabulary）。",
     examTip: "【TOEIC Part 5 鉄板】「〜する人々」は必ず those who ~（× they who / × them who）。",
     synonyms: [
-      { word: "people who ~ / keen to do", en: "Employees who are keen to advance should take this course.", ja: "昇進に熱心な社員はこのコースを受講すべきだ。" }
+      { word: "people who / keen to do", en: "Employees who are keen to advance should take this course.", ja: "昇進に熱心な社員はこのコースを受講すべきだ。" }
     ],
     antonyms: [
       { word: "reluctant to do", en: "Some staff were reluctant to adopt the new software.", ja: "一部のスタッフは新しいソフトウェアの導入に消極的だった。" }
     ]
   },
   {
-    id: "s2_11", sec: 2, sentId: 19, type: "idiom",
-    term: "on display / beyond description / fabulous",
-    pos: "イディオム・形容詞",
-    meaning: "on display：展示されている ／ beyond description：言葉では表せないほど ／ fabulous：すてきな（＝marvelous）",
+    id: "v033", sec: 2, sentId: 19, type: "idiom",
+    term: "on display / beyond description / latest / work / fabulous",
+    pos: "イディオム・重要語彙",
+    meaning: "展示されている／言葉では表せないほど／最新の／作品／すてきな",
     etymology: "latest（最新の）vs lately（最近）。work（仕事＝不可算／作品＝可算）。",
     examTip: "【TOEIC】on display ＝ on exhibit（展示中）。beyond description / beyond repair（修理不能）。",
     synonyms: [
@@ -1136,11 +1194,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s2_12", sec: 2, sentId: 20, type: "idiom",
+    id: "v034", sec: 2, sentId: 20, type: "idiom",
     term: "move over / take up / realize",
     pos: "句動詞・動詞",
-    meaning: "move over：席を詰める ／ take up：（空間・時間を）取る、占める ／ realize：〜に気付く、〜を実現する",
-    etymology: "space（空間・場所）は不可算名詞なので much space となる（one space とは言わない）。",
+    meaning: "席を詰める／（空間・時間を）取る・占める／〜に気付く・実現する",
+    etymology: "space（空間・場所）は不可算名詞なので much space となる。",
     examTip: "【TOEIC】take up space/time（場所・時間を取る）と、take up a hobby（趣味を始める）の2大用法。",
     synonyms: [
       { word: "shift over / occupy", en: "Large cargo containers occupy most of the warehouse floor.", ja: "大型貨物コンテナが倉庫の床の大部分を占めている。" }
@@ -1150,11 +1208,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s2_13", sec: 2, sentId: 21, type: "idiom",
-    term: "a piece of ~ / abstract vs concrete / object",
-    pos: "イディオム・重要対比",
-    meaning: "a piece of ~：1つ［1個］の〜（不可算名詞の単位）／ abstract：抽象的な（↔ concrete 具体的な）／ object：物体・対象・反対する",
-    etymology: "abstract（抽象的な）と obstruct（〜を妨げる）の綴り混同注意。object to ~ は「〜に反対する」。",
+    id: "v035", sec: 2, sentId: 21, type: "idiom",
+    term: "a piece of / ugly / object / abstract",
+    pos: "イディオム・重要語彙",
+    meaning: "1つ［1個］の〜／不格好な・醜い／物体・対象・反対する／抽象的な",
+    etymology: "abstract（抽象的な）↔ concrete（具体的な）。obstruct（〜を妨げる）と混同注意。",
     examTip: "【TOEIC不可算名詞】art / furniture / advice / information / news / paper はすべて a piece of で数えます。",
     synonyms: [
       { word: "an item of / conceptual", en: "That was an extremely helpful piece of advice.", ja: "それは非常に役立つ1つの助言だった。" }
@@ -1166,11 +1224,11 @@ const VOCAB_DATA = [
 
   // ==================== SECTION 3 (22-35) ====================
   {
-    id: "s3_01", sec: 3, sentId: 22, type: "idiom",
-    term: "shake one's head / be broke / lend vs borrow",
-    pos: "イディオム・語法",
-    meaning: "shake one's head：NOと言う、首を横に振る（↔ nod うなずく）／ be (flat) broke：全然お金がない ／ lend 人 A：人にAを貸す",
-    etymology: "buck（ドル／雄ジカ：buckskin が貨幣代用だった由来）。brake（ブレーキ）と broken（壊れた）の混同注意。",
+    id: "v036", sec: 3, sentId: 22, type: "idiom",
+    term: "shake one's head / be broke / beg / lend / buck",
+    pos: "イディオム・重要語彙",
+    meaning: "首を横に振る・断る／お金がない・一文無しだ／懇願する／貸す／ドル",
+    etymology: "shake one's head（NOと言う）↔ nod（うなずく）。lend 人 物（人に物を貸す）↔ borrow 物 from 人。",
     examTip: "【ECLリスニング】I'm broke. ＝ I'm penniless.（一文無しだ）、go broke ＝ go bankrupt（破産する）。",
     synonyms: [
       { word: "say no / be penniless", en: "After paying for car repairs, I am completely penniless.", ja: "車の修理代を払った後、私は完全に文無しだ。" }
@@ -1180,11 +1238,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s3_02", sec: 3, sentId: 23, type: "idiom",
+    id: "v037", sec: 3, sentId: 23, type: "idiom",
     term: "be apt to do / on impulse / on sale",
     pos: "イディオム3連発",
-    meaning: "be apt to do：とかく〜しがちである ／ on impulse：衝動的に ／ on sale：（米）バーゲン［特売］で",
-    etymology: "apt（適切な・傾向がある→名詞 aptitude 才能・適性）。go on sale＝「発売になる」。",
+    meaning: "とかく〜しがちである／衝動的に／バーゲン・特売で",
+    etymology: "apt（適切な・傾向がある）。on sale（バーゲンで）vs for sale（売り物である）。",
     examTip: "【TOEIC超重要】on sale（バーゲン・特売で）vs for sale（売り物である・販売用）。",
     synonyms: [
       { word: "tend to do / spontaneously / at a discount", en: "Consumers tend to spend more when items are at a discount.", ja: "商品が割引されていると、消費者はより多くお金を使いがちだ。" }
@@ -1194,40 +1252,40 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s3_03", sec: 3, sentId: 23, type: "idiom",
-    term: "So am I. vs So it is.",
+    id: "v038", sec: 3, sentId: 23, type: "idiom",
+    term: "So am I. / So it is.",
     pos: "最重要構文識別",
-    meaning: "So am I.：（先行文に答えて）私もそうです（倒置：別の主語も同様）／ So it is.：（先行文に答えて）本当にそうだね（非倒置：同じ主語の確認）",
-    etymology: "So + (助)動詞 + 主語＝「〜もまたそうだ」（否定文への同意は Neither am I.）。So + 主語 + V＝「本当にそうだね」。",
-    examTip: "【ECL文法・会話最重要】\"It's cold today.\" → \"So it is.\"（本当にそうだね）／ \"I'm cold.\" → \"So am I.\"（私もだよ）の語順識別！",
+    meaning: "私もそうです（別主語の同意）／本当にそうだね（同主語の確認）",
+    etymology: "So + (助)動詞 + 主語＝「〜もまたそうだ」。So + 主語 + V＝「本当にそうだね」。",
+    examTip: "【ECL文法・会話最重要】\"It's cold today.\" → \"So it is.\" ／ \"I'm cold.\" → \"So am I.\" の語順識別！",
     synonyms: [
-      { word: "Me, too. / Ditto. (So am I.)", en: "\"I'm looking forward to leave.\" \"Me, too.\"", ja: "「休暇が楽しみだよ」「私もです」" }
+      { word: "Me, too. / Ditto.", en: "\"I'm looking forward to leave.\" \"Me, too.\"", ja: "「休暇が楽しみだよ」「私もです」" }
     ],
     antonyms: [
       { word: "Neither am I. / Nor do I.", en: "\"I don't like humid weather.\" \"Neither do I.\"", ja: "「蒸し暑い天気は苦手だ」「私も苦手です」" }
     ]
   },
   {
-    id: "s3_04", sec: 3, sentId: 24, type: "idiom",
-    term: "as it is / cannot afford to do / purchase",
-    pos: "イディオム・重要動詞",
-    meaning: "as it is：（文頭で）実際のところ（文尾で：そのままで）／ cannot afford to do：〜する余裕がない ／ purchase：〜を購入する",
-    etymology: "as is＝「（手直しせずに）現状のまま」、as it were＝「いわば（so to speak）」。luxury（贅沢品）→ luxurious（豪華な）。",
-    examTip: "【TOEIC Part 5】afford は不定詞 to do をとる動詞。ordinary（普通の）↔ extraordinary（並外れた）。",
+    id: "v039", sec: 3, sentId: 24, type: "idiom",
+    term: "as it is / can afford to do / ordinary / purchase / luxury",
+    pos: "イディオム・重要語彙",
+    meaning: "実際のところ／〜する余裕がある／普通の／購入する／贅沢品",
+    etymology: "as it is（文頭：実際のところ／文尾：そのままで）。as is＝現状のまま。",
+    examTip: "【TOEIC Part 5】afford は不定詞 to do をとる動詞。purchase は buy のフォーマル語。",
     synonyms: [
-      { word: "in reality / buy / acquire", en: "In reality, few households can buy luxury vehicles outright.", ja: "実際のところ、高級車を一括で購入できる家庭はほとんどない。" }
+      { word: "in reality / buy", en: "In reality, few households can buy luxury vehicles outright.", ja: "実際のところ、高級車を一括で購入できる家庭はほとんどない。" }
     ],
     antonyms: [
       { word: "sell / extraordinary", en: "The company decided to sell its surplus equipment.", ja: "その会社は余剰設備を売却することに決めた。" }
     ]
   },
   {
-    id: "s3_05", sec: 3, sentId: 25, type: "idiom",
-    term: "anticipate / in a row / rate vs ratio",
-    pos: "動詞・イディオム・識別",
-    meaning: "anticipate：〜を予期する ／ in a row：連続で（＝consecutively）／ rate：率・速さ・料金（ratio：比・比率）",
-    etymology: "row（横の列）vs line（縦の列）。raw（未加工の）との綴り・発音注意。quarter（四半期・25セント）。",
-    examTip: "【TOEIC】exchange rate（為替相場）、first-rate（一流の）、in anticipation of ~（〜を見越して）。",
+    id: "v040", sec: 3, sentId: 25, type: "idiom",
+    term: "anticipate / unemployment / rate / rise / quarter / in a row",
+    pos: "動詞・名詞・イディオム",
+    meaning: "予期する／失業／率・料金／上がる／四半期／連続で",
+    etymology: "rise - rose - risen（自動詞：上がる）↔ raise（他動詞：上げる）。in a row＝consecutively。",
+    examTip: "【TOEIC】exchange rate（為替相場）、in anticipation of ~（〜を見越して）。",
     synonyms: [
       { word: "foresee / consecutively", en: "The airline reported profits for six consecutive quarters.", ja: "その航空会社は6四半期連続の黒字を報告した。" }
     ],
@@ -1236,12 +1294,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s3_06", sec: 3, sentId: 26, type: "idiom",
-    term: "cut down on / from now on / keep track of / on a ... basis",
+    id: "v041", sec: 3, sentId: 26, type: "idiom",
+    term: "cut down on / expense / from now on / keep track of / on a daily basis",
     pos: "重要イディオム4連発",
-    meaning: "cut down on：〜を減らす ／ from now on：今後は ／ keep track of：〜の動きを常に記録・把握する ／ on a ... basis：〜という基準で",
-    etymology: "track（足跡・レール）vs truck（トラック）。daily（毎日の）vs diary（日記）vs dairy（酪農場）。",
-    examTip: "【TOEIC超頻出】keep track of ~（把握する）↔ lose track of ~（わからなくなる）。on a regular/daily basis。",
+    meaning: "〜を減らす・切り詰める／出費・経費／今後は／〜を記録・把握する／一日単位で・毎日",
+    etymology: "keep track of ~（把握する）↔ lose track of ~（わからなくなる）。",
+    examTip: "【TOEIC超頻出】on a regular/daily/weekly basis の前置詞 on と keep track of ~。",
     synonyms: [
       { word: "reduce / henceforth / monitor", en: "Henceforth, supervisors will monitor expenses on a weekly basis.", ja: "今後は、監督者が週単位で経費を監視・把握する。" }
     ],
@@ -1250,12 +1308,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s3_07", sec: 3, sentId: 27, type: "idiom",
-    term: "in any case / compromise / to a certain extent",
+    id: "v042", sec: 3, sentId: 27, type: "idiom",
+    term: "in any case / union / compromise / to a certain extent",
     pos: "イディオム・重要語彙",
-    meaning: "in any case：とにかく、いずれにせよ ／ compromise：妥協する、歩み寄る ／ to a certain extent：ある程度（＝to some degree）",
-    etymology: "extent（程度・範囲・名詞）vs extend（広げる・延長する・動詞→ extensive 広範囲な / extension 延長・内線）。",
-    examTip: "【TOEIC】be certain to do（間違いなく〜する）、to a large/great extent（大いに）。",
+    meaning: "いずれにせよ／労働組合・団結／妥協する／ある程度まで",
+    etymology: "extent（程度・範囲・名詞）vs extend（広げる・延長する・動詞）。",
+    examTip: "【TOEIC】to a large/great extent（大いに）、reach a compromise（妥協に達する）。",
     synonyms: [
       { word: "anyway / make concessions / partially", en: "At any rate, both sides must make concessions to reach a deal.", ja: "いずれにせよ、合意に達するには双方が譲歩しなければならない。" }
     ],
@@ -1264,12 +1322,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s3_08", sec: 3, sentId: 28, type: "core",
-    term: "competent / be in demand / decent / wages",
-    pos: "形容詞・イディオム・名詞",
-    meaning: "competent：有能な・適格の ／ be in demand：需要がある ／ decent：かなりの・まともな ／ wages：賃金",
-    etymology: "mechanic（整備士・名詞／mechanics 力学・仕組み）。supply and demand（需要と供給：日本語と語順が逆）。",
-    examTip: "【TOEIC】salary（月給・年俸）、wages（時間・日給ベースの賃金）、commission（歩合給）の使い分け。",
+    id: "v043", sec: 3, sentId: 28, type: "core",
+    term: "competent / mechanic / be in great demand / earn / decent / wages",
+    pos: "形容詞・名詞・イディオム",
+    meaning: "有能な／整備士／非常に需要がある／稼ぐ／かなりの・まともな／賃金",
+    etymology: "mechanic（整備士・名詞／mechanics 力学）。supply and demand（需要と供給）。",
+    examTip: "【TOEIC】in demand（需要がある）↔ in short supply（供給不足）。",
     synonyms: [
       { word: "capable / sought-after / satisfactory", en: "Qualified technicians are highly sought-after in aviation.", ja: "資格を持つ技術者は航空業界で非常に引っ張りだこだ。" }
     ],
@@ -1278,12 +1336,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s3_09", sec: 3, sentId: 29, type: "idiom",
-    term: "carry out / concrete / welfare / reform",
-    pos: "句動詞・重要語彙",
-    meaning: "carry out：〜を実行する ／ concrete：具体的な（↔ abstract）／ welfare：福祉（warfare 戦争）／ reform：改革",
-    etymology: "announce（公表する→ announcement 発表）、preside（議長を務める→ president 社長・大統領）。",
-    examTip: "【TOEIC】carry out a plan/survey/inspection（計画・調査・点検を実行する＝implement / execute）。",
+    id: "v044", sec: 3, sentId: 29, type: "idiom",
+    term: "president / announce / concrete / carry out / welfare / reform",
+    pos: "重要語彙・句動詞",
+    meaning: "大統領・社長／公表する／具体的な／実行する／福祉／改革",
+    etymology: "concrete（具体的な）↔ abstract（抽象的な）。welfare（福祉）vs warfare（戦争）。",
+    examTip: "【TOEIC】carry out a plan/survey/inspection（計画・調査・点検を実行する）。",
     synonyms: [
       { word: "implement / execute / specific", en: "The board will implement the new safety reforms next quarter.", ja: "取締役会は来四半期に新しい安全改革を実施する。" }
     ],
@@ -1292,12 +1350,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s3_10", sec: 3, sentId: 30, type: "idiom",
-    term: "no doubt / lead to / consequence / thorough",
+    id: "v045", sec: 3, sentId: 30, type: "idiom",
+    term: "policy / no doubt / lead to / dismal / consequence / thorough / review",
     pos: "イディオム・重要語彙",
-    meaning: "no doubt：きっと・間違いなく ／ lead to：〜に至る・招く ／ consequence：（当然の）結果 ／ thorough：徹底的な",
-    etymology: "as a consequence / consequently＝「その結果」。lead（動詞：導く／名詞：先頭）と lead（鉛：発音レッド）の同綴異義語。",
-    examTip: "【TOEIC】lead to + 名詞/動名詞、dismal（暗い・惨めな）、thorough review（徹底的な見直し）。",
+    meaning: "政策・方針／きっと・間違いなく／〜に至る・招く／暗い・惨めな／結果／徹底的な／見直し",
+    etymology: "thorough（徹底的な）と through（〜を通って）のスペル混同注意。",
+    examTip: "【TOEIC】lead to + 名詞/動名詞、as a consequence（その結果）。",
     synonyms: [
       { word: "undoubtedly / result in / comprehensive", en: "A comprehensive audit will undoubtedly uncover the issue.", ja: "徹底的な監査を行えば間違いなくその問題が明らかになるだろう。" }
     ],
@@ -1306,12 +1364,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s3_11", sec: 3, sentId: 31, type: "idiom",
-    term: "It goes without saying that ~ / inevitable",
-    pos: "定型構文・形容詞",
-    meaning: "It goes without saying that ~：〜は言うまでもない ／ inevitable：避けられない（↔ avoidable / preventable）",
-    etymology: "at any rate＝「とにかく・いずれにせよ（in any case）」。inevitably（必然的に）。",
-    examTip: "【ECL/TOEIC】Needless to say, ~ と完全同義。without saying の動名詞形がポイント。",
+    id: "v046", sec: 3, sentId: 31, type: "idiom",
+    term: "it goes without saying that / aging / inevitable",
+    pos: "定型構文・重要語彙",
+    meaning: "〜は言うまでもない／高齢化・老化／避けられない・必然の",
+    etymology: "Needless to say, ~ と完全同義。inevitable ↔ avoidable / preventable。",
+    examTip: "【ECL/TOEIC】without saying の動名詞形、および inevitable（避けられない）。",
     synonyms: [
       { word: "Needless to say / unavoidable", en: "Needless to say, regular maintenance is unavoidable for safety.", ja: "言うまでもなく、安全のために定期整備は避けられない。" }
     ],
@@ -1320,12 +1378,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s3_12", sec: 3, sentId: 32, type: "idiom",
-    term: "take a look at / be on the increase / at a ... rate / indicate",
+    id: "v047", sec: 3, sentId: 32, type: "idiom",
+    term: "take a look at / chart / indicate / juvenile delinquency / be on the increase / at an alarming rate",
     pos: "イディオム・重要語彙",
-    meaning: "take a look at：〜をちょっと見る ／ be on the increase：増加傾向にある ／ at a ... rate：〜なペースで ／ indicate：示す",
-    etymology: "juvenile delinquency（少年非行）、alarming（深刻な・不安にさせる）。",
-    examTip: "【TOEIC】be on the increase（増加中）↔ be on the decrease / decline（減少中）。",
+    meaning: "〜をちょっと見る／図・表／示す／少年非行／増加傾向にある／深刻なペースで",
+    etymology: "be on the increase（増加中）↔ be on the decrease / decline（減少中）。",
+    examTip: "【TOEIC Part 7】図表問題で毎回出る chart / graph と indicate（示す）。",
     synonyms: [
       { word: "examine / be on the rise / show", en: "The chart shows that passenger traffic is steadily on the rise.", ja: "その表は旅客数が着実に増加していることを示している。" }
     ],
@@ -1334,11 +1392,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s3_13", sec: 3, sentId: 33, type: "idiom",
-    term: "vacant / lot / be for sale",
-    pos: "形容詞・名詞・イディオム",
-    meaning: "vacant：誰もいない・空いている（vacancy 空き）／ lot：1区画・たくさん ／ be for sale：売り物である（on sale 特売で）",
-    etymology: "district（地区・管轄区）。No vacancy.（満室／空き部屋なし）。",
+    id: "v048", sec: 3, sentId: 33, type: "idiom",
+    term: "district / vacant / lot / be for sale",
+    pos: "重要語彙・イディオム",
+    meaning: "地区／誰もいない・空いている／1区画・土地・たくさん／売り物である",
+    etymology: "No vacancy.（満室／空き部屋なし）。for sale（販売用）vs on sale（バーゲンで）。",
     examTip: "【TOEIC最頻出】for sale（販売用・売り出し中）と on sale（バーゲン・特売中）の対比。",
     synonyms: [
       { word: "unoccupied / available / on the market", en: "Several commercial properties are currently on the market.", ja: "現在、いくつかの商業用不動産が売りに出されている。" }
@@ -1348,12 +1406,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s3_14", sec: 3, sentId: 34, type: "core",
-    term: "population / density / metropolis / gradually",
-    pos: "名詞・副詞",
-    meaning: "population：人口 ／ density：密度（dense 濃い・密集した）／ metropolis：大都市 ／ gradually：徐々に",
-    etymology: "gradually＝little by little / step by step / by degrees。decrease（減少する）↔ increase（増加する）。",
-    examTip: "【TOEIC】What is the population of ~?（〜の人口は何人ですか？）。密集した霧＝ dense fog。",
+    id: "v049", sec: 3, sentId: 34, type: "core",
+    term: "population / density / metropolis / gradually / decrease",
+    pos: "名詞・副詞・動詞",
+    meaning: "人口／密度／大都市／徐々に／減少する",
+    etymology: "gradually＝little by little / step by step。decrease ↔ increase。",
+    examTip: "【TOEIC】人口が多い＝ a large population（× many population）。",
     synonyms: [
       { word: "concentration / bit by bit / diminish", en: "Fog density gradually diminished as the sun rose.", ja: "日が昇るにつれて霧の濃度は徐々に薄れていった。" }
     ],
@@ -1362,12 +1420,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s3_15", sec: 3, sentId: 35, type: "idiom",
-    term: "in all likelihood / decline / continuous vs continual / to come",
-    pos: "イディオム・重要識別",
-    meaning: "in all likelihood：ほぼ間違いなく（90-95%）／ decline：減少する・丁寧に断る ／ to come：これから来る・将来の",
-    etymology: "continuous（途切れなく連続する）vs continual（ポーズを挟んで繰り返し起こる）。… to go＝「残り〜」。",
-    examTip: "【TOEIC】decline an invitation（招待を丁寧に断る）と be on the decline（減少している）。",
+    id: "v050", sec: 3, sentId: 35, type: "idiom",
+    term: "in all likelihood / birthrate / continue / decline / steadily / for years to come",
+    pos: "イディオム・重要語彙",
+    meaning: "ほぼ間違いなく／出生率／続く／減少する・丁寧に断る／着実に／この先数年・今後何年も",
+    etymology: "in all likelihood＝most likely / ten to one（確信度90〜95%）。",
+    examTip: "【TOEIC】decline an invitation（招待を丁寧に断る）と for years to come（将来の〜）。",
     synonyms: [
       { word: "most likely / ten to one / drop", en: "Ten to one, the flight will depart right on schedule.", ja: "十中八九、その便は定刻通りに出発するだろう。" }
     ],
@@ -1375,14 +1433,28 @@ const VOCAB_DATA = [
       { word: "unlikely / accept / rise", en: "We are pleased to accept your generous invitation.", ja: "ご丁寧なご招待を喜んでお受けいたします。" }
     ]
   },
+  {
+    id: "v051", sec: 3, sentId: 35, type: "deriv",
+    term: "continuous / continual",
+    pos: "形容詞（重要混同語）",
+    meaning: "途切れなく連続する／間を置いて繰り返し起こる",
+    etymology: "continuous（ノンストップの連続：continuous rain）vs continual（断続的な反復：continual interruptions）。",
+    examTip: "【TOEIC/ECL】continuous improvement（継続的改善）と continual delays（度重なる遅延）。",
+    synonyms: [
+      { word: "uninterrupted / repeated", en: "The radar system provides uninterrupted coverage of the airspace.", ja: "そのレーダーシステムは空域の途切れのない監視を提供する。" }
+    ],
+    antonyms: [
+      { word: "sporadic / one-time", en: "Only sporadic showers are expected along the coast.", ja: "沿岸部では散発的なにわか雨のみが予想されている。" }
+    ]
+  },
 
   // ==================== SECTION 4 (36-45) ====================
   {
-    id: "s4_01", sec: 4, sentId: 36, type: "idiom",
-    term: "supply A with B / power plant / remote / county",
+    id: "v052", sec: 4, sentId: 36, type: "idiom",
+    term: "supply A with B / power plant / remote / county / electricity",
     pos: "イディオム・重要語彙",
-    meaning: "supply A with B：AにBを供給する（supply B to A）／ power plant：発電所 ／ remote：遠く離れた・わずかな ／ county：郡",
-    etymology: "be in short supply＝「供給不足である（be scarce）」。county（郡）と country（国）の綴り注意。",
+    meaning: "AにBを供給する／発電所／遠く離れた・わずかな／郡／電気",
+    etymology: "supply A with B ＝ supply B to A。be in short supply＝供給不足である。",
     examTip: "【TOEIC Part 5】supply/provide 人 with 物 の前置詞 with。",
     synonyms: [
       { word: "provide A with B / distant / isolated", en: "Cargo planes deliver supplies to isolated island communities.", ja: "貨物機が孤立した離島の地域社会に物資を届けている。" }
@@ -1392,11 +1464,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s4_02", sec: 4, sentId: 36, type: "deriv",
+    id: "v053", sec: 4, sentId: 36, type: "deriv",
     term: "electric / electrical / electronic",
     pos: "形容詞（重要派生3語）",
-    meaning: "electric：電気で動く（car/bill）／ electrical：電気系統・電気関係の（fault/engineer）／ electronic：電子の（e-mail/device）",
-    etymology: "同じ electricity（電気）から派生した3形容詞。「動力として動く＝electric」「系統・技術＝electrical」「電子回路＝electronic」。",
+    meaning: "電気で動く／電気系統・電気関係の／電子の",
+    etymology: "「動力として動く＝electric」「系統・技術＝electrical」「電子回路＝electronic」。",
     examTip: "【TOEIC Part 5 頻出】electrical engineer（電気技師）、electrical fault（電気系統の故障）、electronic device（電子機器）。",
     synonyms: [
       { word: "battery-powered / digital", en: "All portable electronic devices must be switched to airplane mode.", ja: "すべての携帯電子機器は機内モードに切り替えなければならない。" }
@@ -1406,12 +1478,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s4_03", sec: 4, sentId: 37, type: "deriv",
-    term: "device vs devise / allow / operate / permission",
+    id: "v054", sec: 4, sentId: 37, type: "deriv",
+    term: "device / devise / allow / operate / permission / allowance",
     pos: "混同注意語・重要語彙",
-    meaning: "device：装置（名詞）／ devise：〜を考案する（動詞）／ operate：操作する・手術する・運営する ／ permission：許可（permit 許可証）",
-    etymology: "allow A to do（Aに〜するのを許す）、allow for ~（〜のための余裕をみておく・考慮する）、allowance（小遣い・手当）。",
-    examTip: "【TOEIC】be in operation（稼働している）、undergo an operation（手術を受ける）、without permission（無断で）。",
+    meaning: "装置（名詞）／考案する（動詞）／許す／操作する・手術する・運営する／許可／小遣い・手当",
+    etymology: "device（名詞：c）と devise（動詞：s）。allow for ~＝〜を考慮に入れる。",
+    examTip: "【TOEIC】be in operation（稼働している）、without permission（無断で）。",
     synonyms: [
       { word: "gadget / invent / authorization", en: "Engineers invented a compact device to monitor cabin pressure.", ja: "技術者たちは客室圧力を監視する小型装置を考案した。" }
     ],
@@ -1420,11 +1492,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s4_04", sec: 4, sentId: 38, type: "idiom",
+    id: "v055", sec: 4, sentId: 38, type: "idiom",
     term: "in fact / inhabitant / expose A to B / radiation",
     pos: "イディオム・重要語彙",
-    meaning: "in fact：実際は（＝as a matter of fact）／ inhabitant：住民 ／ expose A to B：AをBにさらす・暴露する ／ radiation：放射能",
-    etymology: "inhabit（他動詞：〜に住む＝live in）。exposure（さらすこと・暴露）、radioactive（放射性の）。",
+    meaning: "実際は／住民・居住者／AをBにさらす・暴露する／放射能・放射線",
+    etymology: "in fact＝as a matter of fact。inhabit（他動詞：〜に住む）。",
     examTip: "【TOEIC】be exposed to ~（〜にさらされる・経験する）の前置詞 to。",
     synonyms: [
       { word: "actually / resident / subject A to B", en: "Local residents were never subjected to hazardous levels.", ja: "地元住民が危険な水準にさらされることは一切なかった。" }
@@ -1434,26 +1506,26 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s4_05", sec: 4, sentId: 39, type: "idiom",
-    term: "cannot do too much / emphasize / potential / danger",
+    id: "v056", sec: 4, sentId: 39, type: "idiom",
+    term: "cannot ... too much / emphasize / potential / danger / nuclear energy",
     pos: "重要構文・語彙",
-    meaning: "cannot do too much：いくら〜してもし過ぎることはない ／ emphasize：強調する ／ potential：潜在的な・可能性 ／ danger：危険",
-    etymology: "place [put/lay] emphasis [stress] on ~＝「〜を強調する」。hazard / peril / jeopardy＝危険。",
+    meaning: "いくら〜してもし過ぎることはない／強調する／潜在的な・可能性／危険／核エネルギー",
+    etymology: "place [put] emphasis on ~＝〜を強調する。hazard / peril＝危険。",
     examTip: "【ECL/TOEIC】One cannot emphasize too much ~ の構文理解。",
     synonyms: [
       { word: "stress / underscore / latent", en: "The manual underscores the potential hazards of icy runways.", ja: "そのマニュアルは凍結した滑走路の潜在的危険性を強調している。" }
     ],
     antonyms: [
-      { word: "downplay / security / safety", en: "Never downplay the importance of pre-flight inspections.", ja: "飛行前点検の重要性を決して軽視してはならない。" }
+      { word: "downplay / safety", en: "Never downplay the importance of pre-flight inspections.", ja: "飛行前点検の重要性を決して軽視してはならない。" }
     ]
   },
   {
-    id: "s4_06", sec: 4, sentId: 40, type: "idiom",
-    term: "if anything / make much of / overlook / press",
+    id: "v057", sec: 4, sentId: 40, type: "idiom",
+    term: "press / overlook / if anything / make much of",
     pos: "イディオム・多義語",
-    meaning: "if anything：むしろ、どちらかと言えば ／ make much of A：Aを重視する（make little of 軽視する）／ overlook：見落とす・見渡す ／ press：報道陣・押す",
-    etymology: "if any＝「たとえあったとしても」、pressing＝「差し迫った（urgent）」。",
-    examTip: "【TOEIC/ECL】overlook（見落とす／見渡す）の2大意味、および if anything（むしろ）の文脈。",
+    meaning: "報道陣・押す／見落とす・見渡す／むしろ・どちらかと言えば／〜を重視する",
+    etymology: "make much of（重視する）↔ make little of（軽視する）。if any＝たとえあったとしても。",
+    examTip: "【TOEIC/ECL】overlook（見落とす／見渡す）の2大意味、および if anything（むしろ）。",
     synonyms: [
       { word: "rather / miss / media", en: "The media missed the real cause of the delay at first.", ja: "当初、報道機関は遅延の本当の原因を見落としていた。" }
     ],
@@ -1462,11 +1534,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s4_07", sec: 4, sentId: 41, type: "idiom",
-    term: "as well as / cultivate / grain / run / grocery store",
+    id: "v058", sec: 4, sentId: 41, type: "idiom",
+    term: "as well as / cultivate / grain / farmer / run / grocery store / peasant",
     pos: "イディオム・重要語彙",
-    meaning: "as well as ~：〜だけではなく ／ cultivate：栽培する・開墾する・深める ／ grain：穀物・粒 ／ run：経営する ／ grocery store：食料雑貨店",
-    etymology: "cultivate a relationship（関係を育てる・深める）、cultivated（教養のある）、peasant（小作農）。",
+    meaning: "〜だけではなく／栽培する・開墾する／穀物／農場経営者／経営する／食料雑貨店／小作農",
+    etymology: "cultivate a relationship（関係を深める）、cultivated（教養のある）。",
     examTip: "【TOEIC】run a store/company（店・会社を経営する）の他動詞用法。",
     synonyms: [
       { word: "in addition to / grow / manage", en: "In addition to managing the farm, he operates a local shop.", ja: "農場の経営に加えて、彼は地元の店も運営している。" }
@@ -1476,11 +1548,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s4_08", sec: 4, sentId: 42, type: "core",
-    term: "institute vs institution / establish / in the late 1960s",
+    id: "v059", sec: 4, sentId: 42, type: "core",
+    term: "research / institute / establish / in the late 1960s",
     pos: "名詞・動詞・時表現",
-    meaning: "institute：研究所・理系大学（institution 公共機関・制度）／ establish：設立する・確立する ／ in the late 1960s：1960年代後半に",
-    etymology: "the early ~（〜前半）、the mid-~（〜中頃）、the late ~（〜後半）。故〜＝ the late Mr. Smith。",
+    meaning: "研究／研究所／設立する・確立する／1960年代後半に",
+    etymology: "institute（研究所）vs institution（公共機関・制度）。the early/mid/late 1960s。",
     examTip: "【TOEIC】financial/medical institution（金融・医療機関）、establish a reputation（評判を確立する）。",
     synonyms: [
       { word: "found / set up / organization", en: "The research organization was founded over fifty years ago.", ja: "その研究機関は50年以上前に設立された。" }
@@ -1490,12 +1562,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s4_09", sec: 4, sentId: 43, type: "idiom",
-    term: "Why don't you ~? / consult / in person / by far / prominent",
+    id: "v060", sec: 4, sentId: 43, type: "idiom",
+    term: "Why don't you ~? / consult / in person / by far / prominent / attorney / counselor",
     pos: "定型表現・イディオム・語彙",
-    meaning: "Why don't you ~?：〜したらどう？ ／ consult：相談する（consult with 協議する）／ in person：直接会って ／ by far：はるかに・文句なしで ／ prominent：著名な・際立った",
-    etymology: "attorney（弁護士＝lawyer / counselor）、consultant（顧問・コンサルタント）。",
-    examTip: "【TOEIC】in person（直接対面で）↔ online / by phone。prominent（著名な＝eminent / distinguished）。",
+    meaning: "〜したらどう？／相談する／直接会って／はるかに・文句なしで／著名な・際立った／弁護士／顧問・弁護士",
+    etymology: "consult + 専門家（他動詞）、consult with 仲間（協議する）。by far + 最上級。",
+    examTip: "【TOEIC】in person（直接対面で）↔ online / by phone。prominent（著名な＝eminent）。",
     synonyms: [
       { word: "personally / far and away / eminent", en: "She is far and away the most eminent expert in aviation law.", ja: "彼女は航空法において文句なしで最も著名な専門家だ。" }
     ],
@@ -1504,11 +1576,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s4_10", sec: 4, sentId: 44, type: "idiom",
-    term: "write ~ down / just in case / have a bad memory",
+    id: "v061", sec: 4, sentId: 44, type: "idiom",
+    term: "write down / just in case / have a bad memory",
     pos: "句動詞・イディオム",
-    meaning: "write ~ down：〜を書き留める（＝jot/note down）／ just in case：（文末で）念のため ／ have a bad memory：記憶力が悪い",
-    etymology: "↔ have a good memory（記憶力がいい）。",
+    meaning: "書き留める／念のため・万一に備えて／記憶力が悪い",
+    etymology: "write down ＝ jot/note down。↔ have a good memory（記憶力がいい）。",
     examTip: "【ECL/TOEIC】文末単独の just in case（念のため）は会話・指示文で頻出。",
     synonyms: [
       { word: "make a note of / as a precaution", en: "Make a note of the gate number as a precaution.", ja: "念のため搭乗口番号をメモしておきなさい。" }
@@ -1518,11 +1590,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s4_11", sec: 4, sentId: 45, type: "idiom",
-    term: "recommend (that) A do / client / take legal action / insurance",
+    id: "v062", sec: 4, sentId: 45, type: "idiom",
+    term: "recommend / client / take legal action / insurance",
     pos: "重要語法・イディオム",
-    meaning: "recommend that A (should) do：Aに〜するよう勧める（動詞原形）／ client：依頼人（一般顧客 customer）／ take legal action：法的手段を取る ／ insurance：保険",
-    etymology: "insurance policy（保険証書）、insurance premium（保険料）、insure A against B（AにBに対する保険を掛ける）。",
+    meaning: "勧める／依頼人／法的手段を取る／保険",
+    etymology: "recommend that S + 動詞の原形（仮定法現在）。insurance policy（保険証書）。",
     examTip: "【TOEIC Part 5 最重要】recommend / suggest の that 節内は主語が三人称単数でも動詞の原形！",
     synonyms: [
       { word: "advise / take legal steps / sue", en: "The attorney advised his client to take legal steps.", ja: "弁護士は依頼人に法的措置を取るよう助言した。" }
@@ -1534,11 +1606,11 @@ const VOCAB_DATA = [
 
   // ==================== SECTION 5 (46-62) ====================
   {
-    id: "s5_01", sec: 5, sentId: 46, type: "idiom",
-    term: "be entitled to / compensate A for B / injury vs wound",
-    pos: "イディオム・語法識別",
-    meaning: "be entitled to do / A：〜する［Aを受ける］権利がある ／ compensate A for B：AにBを補償する ／ injury：事故等のけが（wound 武器による傷）",
-    etymology: "be entitled ~＝「（本などが）〜という題名だ」。compensate for ~＝「〜を埋め合わせる（make up for）」。",
+    id: "v063", sec: 5, sentId: 46, type: "idiom",
+    term: "be entitled to / compensate / injury / wound",
+    pos: "イディオム・語彙識別",
+    meaning: "〜する［受ける］権利がある／補償する／（事故等の）けが／（武器による）傷",
+    etymology: "compensate A for B（AにBの補償をする）。compensate for ~＝make up for ~。",
     examTip: "【TOEIC Part 5】be entitled to + 名詞/動名詞、compensation（補償金）。",
     synonyms: [
       { word: "have the right to / reimburse", en: "Passengers are entitled to full reimbursement for canceled flights.", ja: "乗客は欠航便に対して全額払い戻しを受ける権利がある。" }
@@ -1548,12 +1620,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_02", sec: 5, sentId: 47, type: "idiom",
-    term: "so far / no less than vs no more than / die of / epidemic",
-    pos: "イディオム・重要識別",
-    meaning: "so far：現在までに（＝until now）／ no less than ~：〜もの（多さ）（↔ no more than わずか〜）／ die of ~：（病気で）死ぬ ／ epidemic：流行",
-    etymology: "flu（インフルエンザ）と flew（flyの過去形）、die（死ぬ）と dye（染める）は同音異義語。die out＝「絶滅する」。",
-    examTip: "【TOEIC/ECL】so far は現在完了形とセット。not less than（少なくとも＝at least）との区別も確認。",
+    id: "v064", sec: 5, sentId: 47, type: "idiom",
+    term: "so far / no less than / die of / flu / epidemic",
+    pos: "イディオム・重要語彙",
+    meaning: "現在までに／〜もの（多くの）／（病気で）死ぬ／インフルエンザ／流行",
+    etymology: "no less than（多さ）↔ no more than（わずか〜だけ）。flu vs flew、die vs dye（同音語）。",
+    examTip: "【TOEIC/ECL】so far は現在完了形とセット。",
     synonyms: [
       { word: "to date / as many as / outbreak", en: "To date, as many as fifty clinics have joined the program.", ja: "現在までに50もの診療所がそのプログラムに参加している。" }
     ],
@@ -1562,12 +1634,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_03", sec: 5, sentId: 48, type: "deriv",
-    term: "effect vs affect / intense vs intensive / brief",
+    id: "v065", sec: 5, sentId: 48, type: "deriv",
+    term: "effect / affect / pill / intense / intensive / brief",
     pos: "混同注意語・派生語",
-    meaning: "effect：効果（名詞）／ affect：〜に影響する（動詞）／ intense：激しい・強烈な ／ intensive：集中的な ／ brief：短時間の・簡潔な",
-    etymology: "in effect＝「実質的には」、take effect＝「発効する・薬が効く」、side effect＝「副作用」、in brief＝「要するに」。",
-    examTip: "【TOEIC Part 5 超頻出】effect（名詞）と affect（動詞）、intense（強烈）と intensive（集中的・集中講座 intensive course）。",
+    meaning: "効果（名詞）／影響する（動詞）／錠剤／激しい・強烈な／集中的な／短時間の・簡潔な",
+    etymology: "in effect＝実質的には、take effect＝発効する、side effect＝副作用、in brief＝要するに。",
+    examTip: "【TOEIC Part 5 超頻出】effect（名詞）と affect（動詞）、intense（強烈）と intensive（集中的）。",
     synonyms: [
       { word: "impact / severe / concise", en: "The instructor gave a concise briefing before the simulator test.", ja: "教官はシミュレーター試験の前に簡潔な説明を行った。" }
     ],
@@ -1576,12 +1648,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_04", sec: 5, sentId: 49, type: "idiom",
-    term: "have a habit of -ing / bite vs sting / absolutely / disgusting",
+    id: "v066", sec: 5, sentId: 49, type: "idiom",
+    term: "have a habit of / bite / sting / nail / absolutely / disgusting",
     pos: "イディオム・語彙識別",
-    meaning: "have a habit of -ing：〜する癖がある ／ bite：噛む・蚊が刺す（bee stings 蜂が刺す）／ absolutely：全く（100%）／ disgusting：ぞっとする",
-    etymology: "get into [make] a habit of -ing＝「〜する習慣をつける」、out of habit＝「ついつい癖で」。bite と byte（バイト）は同音語。",
-    examTip: "【ECL/TOEIC】habit（個人の癖・習慣）と custom（社会・国の風習）の区別。",
+    meaning: "〜する癖がある／噛む・蚊が刺す／蜂が刺す／爪・くぎ／全く／ぞっとする",
+    etymology: "bite と byte（バイト）は同音語。habit（個人の癖）vs custom（社会の風習）。",
+    examTip: "【ECL/TOEIC】disgusting（ぞっとさせる）と disgusted（ぞっとした）の分詞形容詞識別。",
     synonyms: [
       { word: "be in the habit of / totally / repulsive", en: "He is in the habit of checking weather charts every morning.", ja: "彼は毎朝天気図を確認する習慣がある。" }
     ],
@@ -1590,11 +1662,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_05", sec: 5, sentId: 50, type: "idiom",
-    term: "strain / bend down / hug",
-    pos: "動詞・句動詞",
-    meaning: "strain：〜を痛める・無理に使う・緊張 ／ bend down [over]：腰をかがめる（bend - bent - bent）／ hug：〜を抱きしめる（embrace）",
-    etymology: "be bent on ~＝「〜すると決意している」。strain（ストレス・過労・生物の種）。",
+    id: "v067", sec: 5, sentId: 50, type: "idiom",
+    term: "grandma / strain / back / bend down / hug",
+    pos: "動詞・句動詞・名詞",
+    meaning: "おばあちゃん／〜を痛める・無理に使う／背中・腰／腰をかがめる／抱きしめる",
+    etymology: "bend - bent - bent。be bent on ~＝〜すると決意している。",
     examTip: "【ECL】strain one's back/eyes（腰・目を痛める）と bend down（かがむ）。",
     synonyms: [
       { word: "injure / stoop / embrace", en: "Be careful not to injure your back when lifting heavy luggage.", ja: "重い荷物を持ち上げるときに腰を痛めないよう注意しなさい。" }
@@ -1604,11 +1676,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_06", sec: 5, sentId: 51, type: "core",
+    id: "v068", sec: 5, sentId: 51, type: "core",
     term: "stiff / herbal / remedy",
     pos: "形容詞・名詞",
-    meaning: "stiff：凝った・固い・厳しい・堅苦しい ／ herbal：薬草の・漢方の ／ remedy：治療法・解決策・〜を直す",
-    etymology: "a stiff neck＝「肩こり・首のこり」。stiff penalty＝「厳しい罰則」、stiff attitude＝「堅苦しい態度」。",
+    meaning: "凝った・固い・厳しい／薬草の・漢方の／治療法・解決策",
+    etymology: "a stiff neck＝肩こり・首のこり。stiff penalty＝厳しい罰則。",
     examTip: "【TOEIC】remedy a problem/situation（問題・状況を改善する・解決する）の動詞用法も頻出。",
     synonyms: [
       { word: "rigid / severe / cure / solution", en: "Management is seeking a quick solution to the staffing shortage.", ja: "経営陣は人員不足に対する迅速な解決策を探している。" }
@@ -1618,12 +1690,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_07", sec: 5, sentId: 52, type: "idiom",
-    term: "bring ~ about / breakthrough / benefit / humanity / as a whole",
+    id: "v069", sec: 5, sentId: 52, type: "idiom",
+    term: "medical / breakthrough / bring about / benefit / humanity / as a whole",
     pos: "句動詞・重要語彙・イディオム",
-    meaning: "bring ~ about：〜をもたらす（come about 起こる）／ breakthrough：飛躍的発展 ／ benefit：利益・恩恵 ／ humanity：人類 ／ as a whole：全体として",
-    etymology: "benefit from [by] ~＝「〜で恩恵を受ける」、beneficial＝「有益な」。humanitarian＝「人道的な」。",
-    examTip: "【TOEIC】bring about（引き起こす・他動詞）と come about（起こる・自動詞）の書き換え。",
+    meaning: "医学の／飛躍的発展／〜をもたらす／利益・恩恵／人類／全体として",
+    etymology: "bring about（引き起こす・他動詞）↔ come about（起こる・自動詞）。beneficial＝有益な。",
+    examTip: "【TOEIC】benefit from ~（〜から恩恵を受ける）。",
     synonyms: [
       { word: "cause / major advance / in general", en: "Technological advances have brought about major changes in aviation.", ja: "技術進歩は航空業界に大きな変化をもたらした。" }
     ],
@@ -1632,12 +1704,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_08", sec: 5, sentId: 53, type: "idiom",
-    term: "let alone ~ / apply A to B / human vs humane / forbid",
+    id: "v070", sec: 5, sentId: 53, type: "idiom",
+    term: "apply / clone / technique / cattle / let alone / human / humane / forbid",
     pos: "重要イディオム・語彙識別",
-    meaning: "let alone ~：（否定文の後で）〜はなおさら（＝much less）／ apply A to B：AをBに応用・適用する ／ human：人間の（humane 人道的な）／ forbid：禁じる",
-    etymology: "forbid - forbade - forbidden。cattle（牛＝複数扱い）。application（応用・申込書・アプリ）。",
-    examTip: "【TOEIC/ECL】let alone ~ の用法、および human（人間の）vs humane（思いやりのある・人道的な）。",
+    meaning: "応用する・申し込む／クローン／技術／牛／〜はなおさら／人間の／人道的な／禁じる",
+    etymology: "forbid - forbade - forbidden。let alone ~ ＝ much less ~（否定文の後で「〜は言うまでもなく」）。",
+    examTip: "【TOEIC/ECL】apply A to B（AをBに応用する）、human（人間の）vs humane（人道的な）。",
     synonyms: [
       { word: "much less / prohibit / ban", en: "He cannot even walk, much less run a marathon.", ja: "彼は歩くことさえできないのだから、ましてやマラソンなど走れない。" }
     ],
@@ -1646,12 +1718,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_09", sec: 5, sentId: 54, type: "core",
-    term: "classify A as B / mammal",
-    pos: "動詞・名詞",
-    meaning: "classify A as B：AをBに分類する ／ mammal：哺乳動物",
-    etymology: "class（分類・階級）+ -ify（〜にする）。classified＝「分類された／機密扱いの（classified documents）」。",
-    examTip: "【TOEIC】classify（分類する）＝ categorize。classified ads（新聞の三行広告・案内広告）。",
+    id: "v071", sec: 5, sentId: 54, type: "core",
+    term: "whale / classify / mammal",
+    pos: "名詞・動詞",
+    meaning: "鯨／分類する／哺乳動物",
+    etymology: "classified＝分類された／機密扱いの（classified documents）。",
+    examTip: "【TOEIC】classify A as B（AをBに分類する＝categorize）。",
     synonyms: [
       { word: "categorize / group / confidential", en: "All confidential flight data is stored on a secure server.", ja: "すべての機密フライトデータは安全なサーバーに保存されている。" }
     ],
@@ -1660,11 +1732,11 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_10", sec: 5, sentId: 55, type: "deriv",
-    term: "beyond the reach of ~ / imaginative vs imaginary / theory / evolution",
+    id: "v072", sec: 5, sentId: 55, type: "deriv",
+    term: "theory / evolution / beyond the reach of / imagination / imaginative / imaginary",
     pos: "イディオム・重要派生識別",
-    meaning: "beyond the reach of ~：〜の届かない範囲に（↔ within the reach of）／ imaginative：想像力豊かな ／ imaginary：架空の・想像上の",
-    etymology: "theory（理論・学説）↔ practice（実際）。evolution（進化・発達）→ evolve（進化する）。",
+    meaning: "理論／進化／〜の届かない範囲に／想像力／想像力豊かな／架空の・想像上の",
+    etymology: "beyond the reach of ~ ↔ within the reach of ~。theory ↔ practice。",
     examTip: "【TOEIC Part 5 頻出】imaginative（創造的な・人）と imaginary（架空の・現実には存在しない）の形容詞識別！",
     synonyms: [
       { word: "out of reach / creative / fictional", en: "Keep hazardous chemicals out of reach of children.", ja: "危険な化学薬品は子供の手の届かないところに保管しなさい。" }
@@ -1674,12 +1746,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_11", sec: 5, sentId: 56, type: "deriv",
-    term: "historic vs historical / be proud of / boast about",
+    id: "v073", sec: 5, sentId: 56, type: "deriv",
+    term: "biologist / be proud of / historic / historical / discovery / boast about",
     pos: "重要派生識別・イディオム",
-    meaning: "historic：歴史的に重要な（出来事・発見）／ historical：歴史に関する（資料・研究）／ be proud of：誇りに思う ／ boast about：自慢げに話す",
-    etymology: "語尾 -ic は動的・感動的（historic / fantastic / terrific）、-cal は知的・学問的（historical / logical / electrical）。",
-    examTip: "【TOEIC Part 5 超鉄板】historic occasion/landmark（歴史的な出来事・名所）vs historical records/novel（歴史記録・歴史小説）。",
+    meaning: "生物学者／誇りに思う／歴史的に重要な／歴史に関する／発見／自慢げに話す",
+    etymology: "historic（歴史に残る重要な出来事・発見）vs historical（歴史上の・歴史学の）。",
+    examTip: "【TOEIC Part 5 超鉄板】historic occasion/landmark vs historical records/novel。",
     synonyms: [
       { word: "monumental / take pride in / brag about", en: "The crew takes great pride in their spotless safety record.", ja: "乗務員たちは無事故の安全記録を大いに誇りに思っている。" }
     ],
@@ -1688,12 +1760,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_12", sec: 5, sentId: 57, type: "idiom",
-    term: "on ~ grounds / be opposed to / ethical / so-called",
+    id: "v074", sec: 5, sentId: 57, type: "idiom",
+    term: "on ... grounds / ethical / be opposed to / so-called / gene therapy",
     pos: "イディオム・重要語彙",
-    meaning: "on ~ grounds：〜な理由から ／ be opposed to ~：〜に反対である（前置詞 to）／ ethical：倫理上の ／ so-called：いわゆる",
-    etymology: "ground は複数形 grounds で「理由・根拠／敷地」。oppose は他動詞（oppose a plan）、be opposed to は形容詞的表現。",
-    examTip: "【TOEIC Part 5】be opposed to + 名詞/動名詞（× be opposed to do）。on health/safety grounds（健康・安全上の理由で）。",
+    meaning: "〜な理由から／倫理上の／〜に反対である／いわゆる／遺伝子治療",
+    etymology: "grounds（複数形で「理由・根拠／敷地」）。be opposed to + 名詞/動名詞。",
+    examTip: "【TOEIC Part 5】be opposed to + 名詞/動名詞（× be opposed to do）。",
     synonyms: [
       { word: "for ~ reasons / be against / moral", en: "Many residents are against building a new runway nearby.", ja: "多くの住民が近くに新しい滑走路を建設することに反対している。" }
     ],
@@ -1702,25 +1774,25 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_13", sec: 5, sentId: 58, type: "deriv",
-    term: "initial / symptom / disease / sore vs soar",
+    id: "v075", sec: 5, sentId: 58, type: "deriv",
+    term: "initial / symptom / disease / fever / sore / soar / throat",
     pos: "重要語彙・同音異義語",
-    meaning: "initial：最初の（initially 最初は）／ symptom：症状・兆候 ／ disease：病気 ／ sore：痛い（soar 高く舞い上がる・急上昇する）",
-    etymology: "initiate（〜を始める）、initiative（率先力・主導権）。dis-（否定）+ ease（安楽）＝ disease（病気）。",
-    examTip: "【TOEIC/ECL】sore（痛い）と soar（価格・気温などが急上昇する）、および initial（最初の）↔ final（最終の）。",
+    meaning: "最初の／症状・兆候／病気／高熱／痛い／急上昇する／喉",
+    etymology: "sore（炎症で痛い）と soar（価格・気温などが急上昇する）は同音異義語。",
+    examTip: "【TOEIC/ECL】sore throat（喉の痛み）vs Prices soared.（価格が急騰した）。",
     synonyms: [
       { word: "first / sign / ailment / painful", en: "The first sign of engine trouble appeared on the monitor.", ja: "エンジントラブルの最初の兆候がモニターに現れた。" }
     ],
     antonyms: [
-      { word: "final / health / plummet (vs soar)", en: "Ticket prices plummeted during the off-peak season.", ja: "オフシーズン中、航空券の価格は急落した。" }
+      { word: "final / health / plummet", en: "Ticket prices plummeted during the off-peak season.", ja: "オフシーズン中、航空券の価格は急落した。" }
     ]
   },
   {
-    id: "s5_14", sec: 5, sentId: 59, type: "core",
-    term: "structure / brain / complex",
+    id: "v076", sec: 5, sentId: 59, type: "core",
+    term: "structure / edifice / brain / complex",
     pos: "名詞・形容詞",
-    meaning: "structure：構造、仕組み、建造物（edifice）／ brain：脳、知能、知識人 ／ complex：複雑な（complicated）／複合施設",
-    etymology: "structural（構造的な）、complexity（複雑さ）、inferiority complex（劣等感）。",
+    meaning: "構造・仕組み／大建造物／脳・知能／複雑な・複合施設",
+    etymology: "complex（複雑な＝complicated / intricate）↔ simple。",
     examTip: "【TOEIC】organizational structure（組織構造）、complex problem（複雑な問題）。",
     synonyms: [
       { word: "framework / complicated / intricate", en: "Modern aircraft feature an intricate network of sensors.", ja: "現代の航空機は複雑なセンサーネットワークを備えている。" }
@@ -1730,12 +1802,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_15", sec: 5, sentId: 60, type: "idiom",
-    term: "owing to / be absent from / representative / annual",
+    id: "v077", sec: 5, sentId: 60, type: "idiom",
+    term: "owing to / illness / representative / be absent from / annual / conference",
     pos: "群前置詞・イディオム・重要語彙",
-    meaning: "owing to ~：〜のために（＝due to / because of）／ be absent from ~：〜を欠席する（↔ be present at）／ representative：代表者 ／ annual：年に1度の",
-    etymology: "represent（〜を表す・代表する）、absence（不在・欠席）↔ presence（出席・存在）、annually（毎年）。",
-    examTip: "【TOEIC Part 5 定番】owing to + 名詞句、be absent from ~（前置詞 from）、annual meeting/report（年次総会・年次報告書）。",
+    meaning: "〜のために／病気／代表者／〜を欠席する／年に1度の／会議",
+    etymology: "owing to + 名詞 ＝ due to / because of。be absent from ~ ↔ be present at ~。",
+    examTip: "【TOEIC Part 5 定番】owing to + 名詞句、be absent from ~（前置詞 from）、annual（年に1度の）。",
     synonyms: [
       { word: "due to / miss / delegate / yearly", en: "Due to severe weather, several delegates missed the yearly summit.", ja: "悪天候のため、数名の代表者が年次サミットを欠席した。" }
     ],
@@ -1744,12 +1816,12 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_16", sec: 5, sentId: 61, type: "idiom",
-    term: "little by little / recover from / be in good spirits / stomach",
-    pos: "イディオム3連発・語彙",
-    meaning: "little by little：徐々に、少しずつ ／ recover from ~：（病気・困難）から回復する ／ be in good spirits：明るく元気だ ／ stomach：おなか・胃",
-    etymology: "son-in-law（娘婿：in-law 義理の）、spirit（精神・魂／spirits 気分・蒸留酒）、abdomen（腹部）。",
-    examTip: "【ECL/TOEIC】recover from ~（＝get over ~）と be in good/high spirits（機嫌が良い・元気だ）。",
+    id: "v078", sec: 5, sentId: 61, type: "idiom",
+    term: "little by little / son-in-law / recover from / stomach / abdomen / cancer / be in good spirits",
+    pos: "イディオム3連発・重要語彙",
+    meaning: "徐々に・少しずつ／娘婿／（病気・困難）から回復する／胃・おなか／腹部／癌／明るく元気だ",
+    etymology: "spirits（複数形で「気分・精神状態」）。recover from ~ ＝ get over ~。",
+    examTip: "【ECL/TOEIC】be in good/high spirits（機嫌が良い・元気だ）↔ be in low/bad spirits。",
     synonyms: [
       { word: "gradually / get over / in a good mood", en: "The economy is gradually getting over last year's recession.", ja: "経済は昨年の景気後退から徐々に立ち直りつつある。" }
     ],
@@ -1758,14 +1830,14 @@ const VOCAB_DATA = [
     ]
   },
   {
-    id: "s5_17", sec: 5, sentId: 62, type: "idiom",
-    term: "No way! / fake vs genuine / antique",
-    pos: "口語イディオム・重要対比",
-    meaning: "No way!：まさか（信じられない）！／ 絶対だめだ！ ／ fake：偽物（の）vs genuine：本物の（authentic）／ antique：骨董品（の）",
-    etymology: "There's no way (that) ~＝「〜ということは不可能だ」。counterfeit / phony＝偽物。",
-    examTip: "【ECLリスニング会話最頻出】相手の驚く発言へのリアクション No way!（まさか！）と、fake vs genuine の対比。",
+    id: "v079", sec: 5, sentId: 62, type: "idiom",
+    term: "fake / genuine / antique / No way!",
+    pos: "重要対比・口語イディオム",
+    meaning: "偽物・偽物の／本物の／骨董品／まさか・絶対だめだ",
+    etymology: "genuine（本物の＝authentic）↔ fake / counterfeit（偽物の）。",
+    examTip: "【ECLリスニング会話最頻出】相手の驚く発言へのリアクション No way!（まさか！）と fake vs genuine。",
     synonyms: [
-      { word: "Unbelievable! / counterfeit vs authentic", en: "Customs seized counterfeit goods disguised as authentic antiques.", ja: "税関は本物の骨董品に見せかけた偽造品を押収した。" }
+      { word: "Unbelievable! / counterfeit / authentic", en: "Customs seized counterfeit goods disguised as authentic antiques.", ja: "税関は本物の骨董品に見せかけた偽造品を押収した。" }
     ],
     antonyms: [
       { word: "Definitely! / By all means!", en: "\"Can I count on your support?\" \"By all means!\"", ja: "「あなたの支援を当てにしてもいいですか？」「もちろんです！」" }
@@ -1774,38 +1846,117 @@ const VOCAB_DATA = [
 ];
 
 // ============================================================================
-// 3. iKnow!-STYLE SRS ALGORITHM & LOCAL STORAGE PERSISTENCE
+// 3. STRICT LANGUAGE SEPARATION SANITIZERS (100% PREVENTS MIXED OPTIONS)
 // ============================================================================
-const STORAGE_KEY = "compass62_v2_srs_state";
+function getPureJapaneseOption(item) {
+  let text = String(item.meaning || "");
+  // 1. Remove any parenthetical blocks containing English letters
+  text = text.replace(/\([^)]*[A-Za-z][^)]*\)/g, "");
+  text = text.replace(/（[^）]*[A-Za-z][^）]*）/g, "");
+  // 2. Remove all ASCII Latin words, symbols like ~, vs, =
+  text = text.replace(/[A-Za-z0-9~＝=]+/g, "");
+  // 3. Clean up duplicate separators and whitespace
+  text = text
+    .replace(/[／/・]+/g, "／")
+    .replace(/^[\s／、，。・：:]+|[\s／、，。・：:]+$/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return text;
+}
 
-// SRS Intervals (Level 0: 0%, Level 1: 20%, Level 2: 40%, Level 3: 60%, Level 4: 80%, Level 5: 100%)
+function getPureEnglishOption(item) {
+  let text = String(item.term || "");
+  // 1. Remove all Japanese characters (Hiragana, Katakana, Kanji, full-width punctuation)
+  text = text.replace(/[\u3000-\u303F\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\uFF00-\uFFEF]+/g, "");
+  // 2. Clean up leftover empty parentheses or trailing slashes
+  text = text
+    .replace(/\(\s*\)/g, "")
+    .replace(/\s*\/\s*/g, " / ")
+    .replace(/^[\s/]+|[\s/]+$/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return text;
+}
+
+function escapeRegExp(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function buildClozeSentence(item) {
+  const parentSent = SENTENCES_DATA.find(s => s.id === item.sentId);
+  const pureEn = getPureEnglishOption(item);
+  if (!parentSent) {
+    return `Select the English expression meaning: ${getPureJapaneseOption(item)}`;
+  }
+
+  const parts = pureEn.split("/").map(p => p.trim()).filter(Boolean);
+  let clozeEn = parentSent.en;
+  let masked = false;
+
+  for (const part of parts) {
+    const words = part
+      .replace(/\(.*?\)/g, "")
+      .split(/\s+/)
+      .map(w => w.replace(/[^A-Za-z-]/g, ""))
+      .filter(w => w.length >= 3 && !["someone", "something", "oneself", "one's"].includes(w.toLowerCase()));
+
+    for (const w of words) {
+      const stem = w.length > 5 ? w.slice(0, w.length - 1) : w;
+      const rx = new RegExp(`\\b${escapeRegExp(stem)}[a-zA-Z-]*\\b`, "i");
+      if (rx.test(clozeEn)) {
+        clozeEn = clozeEn.replace(rx, "________");
+        masked = true;
+        break;
+      }
+    }
+    if (masked) break;
+  }
+
+  if (!masked) {
+    const tokens = clozeEn.split(/\s+/);
+    const targetIdx = tokens.findIndex(t => t.replace(/[^A-Za-z]/g, "").length >= 6);
+    if (targetIdx !== -1) {
+      tokens[targetIdx] = "________";
+      clozeEn = tokens.join(" ");
+    }
+  }
+  return clozeEn;
+}
+
+// ============================================================================
+// 4. iKnow!-STYLE SRS ALGORITHM & LOCAL STORAGE
+// ============================================================================
+const STORAGE_KEY = "compass62_v4_srs";
 const SRS_INTERVALS = [
   0,
-  10 * 60 * 1000,        // 10 mins
-  4 * 3600 * 1000,       // 4 hours
-  24 * 3600 * 1000,      // 1 day
-  3 * 24 * 3600 * 1000,  // 3 days
-  7 * 24 * 3600 * 1000   // 7 days
+  10 * 60 * 1000,       // Lv1: 20% -> 10m
+  4 * 3600 * 1000,      // Lv2: 40% -> 4h
+  24 * 3600 * 1000,     // Lv3: 60% -> 1d
+  3 * 24 * 3600 * 1000, // Lv4: 80% -> 3d
+  7 * 24 * 3600 * 1000  // Lv5: 100% -> 7d
 ];
 
 let appState = {
+  activeTab: "srs",
   srs: {},
   accent: "US",
   rate: 1.0,
   filterType: "all",
   filterSec: 0,
-  studyMode: "flashcard",
-  quizSubMode: "en2ja", // 'en2ja' | 'ja2en' | 'cloze'
   dueOnly: true,
   currentCardId: null,
   cardRevealed: false,
+  quizSubMode: "en2ja", // 'en2ja' | 'ja2en' | 'cloze'
   quizAnswered: false,
   quizChoiceIdx: null,
   typingAnswered: false,
+  libSubTab: "sentences",
   sentenceSec: 0,
   showAllJa: true,
   dictType: "all"
 };
+
+let quizChoicesCache = { key: null, list: [] };
 
 function loadState() {
   try {
@@ -1816,9 +1967,7 @@ function loadState() {
       if (parsed.accent) appState.accent = parsed.accent;
       if (parsed.rate) appState.rate = parsed.rate;
     }
-  } catch (e) {
-    console.warn("Storage load warning:", e);
-  }
+  } catch (e) {}
   VOCAB_DATA.forEach(item => {
     if (!appState.srs[item.id]) {
       appState.srs[item.id] = { level: 0, nextDue: 0, correct: 0, wrong: 0 };
@@ -1833,9 +1982,7 @@ function saveState() {
       accent: appState.accent,
       rate: appState.rate
     }));
-  } catch (e) {
-    console.warn("Storage save warning:", e);
-  }
+  } catch (e) {}
 }
 
 function getMasteryPct(id) {
@@ -1845,14 +1992,12 @@ function getMasteryPct(id) {
 
 function isItemDue(id) {
   const entry = appState.srs[id];
-  if (!entry) return true;
-  return entry.nextDue <= Date.now();
+  return !entry || entry.nextDue <= Date.now();
 }
 
 function recordSrsResult(id, quality) {
   const entry = appState.srs[id] || { level: 0, nextDue: 0, correct: 0, wrong: 0 };
   const now = Date.now();
-
   if (quality === "again") {
     entry.level = Math.max(0, entry.level - 2);
     entry.wrong += 1;
@@ -1870,14 +2015,13 @@ function recordSrsResult(id, quality) {
     entry.correct += 1;
     entry.nextDue = now + SRS_INTERVALS[entry.level];
   }
-
   appState.srs[id] = entry;
   saveState();
   updateGlobalProgress();
 }
 
 // ============================================================================
-// 4. WEB SPEECH API (iPhone Safari Audio Unlock + US/UK Voices + Speed)
+// 5. WEB SPEECH API (iPhone Safari Audio Unlock + US/UK + Speed)
 // ============================================================================
 let audioUnlocked = false;
 let cachedVoices = [];
@@ -1902,7 +2046,7 @@ function unlockAudio() {
   } catch (e) {}
 }
 
-function speakText(text, showConfirmToast = false) {
+function speakText(text, showToastFlag = false) {
   if (!("speechSynthesis" in window)) {
     showToast("お使いのブラウザは音声合成に対応していません");
     return;
@@ -1910,11 +2054,10 @@ function speakText(text, showConfirmToast = false) {
   unlockAudio();
   window.speechSynthesis.cancel();
 
-  const cleanText = text
+  const cleanText = String(text)
     .replace(/~/g, " something ")
     .replace(/\bA\b/g, "someone")
     .replace(/\bB\b/g, "something")
-    .replace(/\bvs\b/gi, "versus")
     .replace(/\//g, ", ")
     .replace(/\s+/g, " ")
     .trim();
@@ -1926,18 +2069,16 @@ function speakText(text, showConfirmToast = false) {
   utter.pitch = 1.0;
 
   if (cachedVoices.length === 0) loadVoices();
-  const preferredVoice =
+  const voice =
     cachedVoices.find(v => v.lang === targetLang && (v.name.includes("Samantha") || v.name.includes("Daniel") || v.name.includes("Google") || v.name.includes("Enhanced"))) ||
     cachedVoices.find(v => v.lang === targetLang) ||
     cachedVoices.find(v => v.lang.startsWith("en"));
 
-  if (preferredVoice) {
-    utter.voice = preferredVoice;
-  }
-
+  if (voice) utter.voice = voice;
   window.speechSynthesis.speak(utter);
-  if (showConfirmToast) {
-    showToast(`音声再生 (${appState.accent} / ${appState.rate.toFixed(1)}x)`);
+
+  if (showToastFlag) {
+    showToast(`音声再生テスト (${appState.accent} / ${appState.rate.toFixed(1)}x)`);
   }
 }
 
@@ -1945,26 +2086,25 @@ function toggleAccent() {
   appState.accent = appState.accent === "US" ? "UK" : "US";
   document.getElementById("accent-label").textContent = appState.accent;
   saveState();
-  showToast(`発音アクセントを ${appState.accent} に切替ました`);
+  showToast(`アクセント: ${appState.accent}`);
 }
 
 function cycleRate() {
   const rates = [0.7, 1.0, 1.2];
-  const idx = rates.indexOf(appState.rate);
-  appState.rate = rates[(idx + 1) % rates.length];
+  appState.rate = rates[(rates.indexOf(appState.rate) + 1) % rates.length];
   document.getElementById("rate-label").textContent = appState.rate.toFixed(1) + "x";
   saveState();
   showToast(`再生速度: ${appState.rate.toFixed(1)}x`);
 }
 
 // ============================================================================
-// 5. FILTERING & SRS QUEUE ENGINE
+// 6. QUEUE & ACTIVE ITEM SELECTION
 // ============================================================================
 function getFilteredItems() {
   return VOCAB_DATA.filter(item => {
-    const matchType = appState.filterType === "all" || item.type === appState.filterType;
-    const matchSec = appState.filterSec === 0 || item.sec === appState.filterSec;
-    return matchType && matchSec;
+    const okType = appState.filterType === "all" || item.type === appState.filterType;
+    const okSec = appState.filterSec === 0 || item.sec === appState.filterSec;
+    return okType && okSec;
   });
 }
 
@@ -1974,54 +2114,84 @@ function pickNextCard(forceAdvance = false) {
     appState.currentCardId = null;
     return null;
   }
-
   const duePool = pool.filter(i => isItemDue(i.id));
-  document.getElementById("queue-filtered-total").textContent = pool.length;
-  document.getElementById("queue-due-num").textContent = duePool.length;
+  let candidates = (appState.dueOnly && duePool.length > 0) ? duePool : pool;
 
-  let candidatePool = (appState.dueOnly && duePool.length > 0) ? duePool : pool;
-
-  if (forceAdvance && candidatePool.length > 1 && appState.currentCardId) {
-    candidatePool = candidatePool.filter(i => i.id !== appState.currentCardId);
+  if (forceAdvance && candidates.length > 1 && appState.currentCardId) {
+    candidates = candidates.filter(i => i.id !== appState.currentCardId);
   }
 
-  candidatePool.sort((a, b) => {
+  candidates.sort((a, b) => {
     const sa = appState.srs[a.id];
     const sb = appState.srs[b.id];
     if (sa.level !== sb.level) return sa.level - sb.level;
     return sa.nextDue - sb.nextDue;
   });
 
-  const topN = candidatePool.slice(0, Math.min(3, candidatePool.length));
-  const chosen = topN[Math.floor(Math.random() * topN.length)];
+  const top = candidates.slice(0, Math.min(3, candidates.length));
+  const chosen = top[Math.floor(Math.random() * top.length)];
 
   appState.currentCardId = chosen.id;
   appState.cardRevealed = false;
   appState.quizAnswered = false;
   appState.quizChoiceIdx = null;
   appState.typingAnswered = false;
+  quizChoicesCache = { key: null, list: [] };
   return chosen;
 }
 
-function nextSrsCard(forceAdvance = false) {
+function advanceToNextCard(forceAdvance = true) {
   pickNextCard(forceAdvance);
-  renderStudyStage();
+  renderActiveTab();
 }
 
 // ============================================================================
-// 6. STUDY STAGE RENDERERS (FLASHCARD / 4-CHOICE QUIZ / LISTENING & TYPING)
+// 7. SHARED CARD HEADER & DETAILED EXPLANATION BUILDERS
 // ============================================================================
 function getTypeBadgeHTML(type) {
   if (type === "idiom") {
     return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-200">イディオム・熟語</span>`;
   }
   if (type === "deriv") {
-    return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-100 text-purple-900 border border-purple-200">派生・混同語</span>`;
+    return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-100 text-purple-900 border border-purple-200">派生・関連語</span>`;
   }
   return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 text-sky-900 border border-sky-200">基本見出し語</span>`;
 }
 
-function renderDetailedExplanationHTML(item) {
+function buildCardTopBarHTML(item) {
+  const pool = getFilteredItems();
+  const dueCount = pool.filter(i => isItemDue(i.id)).length;
+  const mastery = getMasteryPct(item.id);
+  const duePill = isItemDue(item.id)
+    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">要復習</span>`
+    : `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">習得中</span>`;
+
+  return `
+    <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-100 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          ${getTypeBadgeHTML(item.type)}
+          <span class="text-[11px] font-bold text-slate-500">SEC ${item.sec} / 例文#${item.sentId}</span>
+          ${duePill}
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-[11px] font-extrabold text-sky-700">${mastery}%</span>
+          <div class="w-11 h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full bg-sky-500" style="width:${mastery}%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between text-[11px] text-slate-500">
+        <span>選択範囲内: <strong>${pool.length}</strong>件 (要復習 <strong>${dueCount}</strong>件)</span>
+        <button onclick="toggleDueScope()" class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-800 font-bold">
+          ${appState.dueOnly ? "復習優先ON" : "全問循環"}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function buildDetailedExplanationHTML(item) {
   const parentSent = SENTENCES_DATA.find(s => s.id === item.sentId);
 
   const synHTML = (item.synonyms || []).map(s => `
@@ -2052,13 +2222,19 @@ function renderDetailedExplanationHTML(item) {
 
   return `
     <div class="space-y-3 pt-3 border-t border-slate-200 text-left animate-in">
-      <!-- Core Meaning -->
-      <div class="bg-slate-900 text-white rounded-2xl p-3.5">
-        <div class="text-[11px] font-bold text-sky-400 mb-0.5">${escapeHtml(item.pos)}</div>
-        <div class="text-base font-extrabold leading-snug">${escapeHtml(item.meaning)}</div>
+      <!-- Core Answer & Meaning -->
+      <div class="bg-slate-900 text-white rounded-2xl p-3.5 space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-sky-400">${escapeHtml(item.pos)}</span>
+          <button onclick="speakText('${escapeAttr(getPureEnglishOption(item))}')" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-[11px] font-bold">
+            🔊 単語音声
+          </button>
+        </div>
+        <div class="text-base font-extrabold text-amber-300">${escapeHtml(getPureEnglishOption(item))}</div>
+        <div class="text-sm font-bold text-white leading-snug">${escapeHtml(getPureJapaneseOption(item))}</div>
       </div>
 
-      <!-- Original Sentence with Audio -->
+      <!-- Original Sentence -->
       ${parentSent ? `
       <div class="bg-sky-50/90 border border-sky-200 rounded-2xl p-3 space-y-1.5">
         <div class="flex items-center justify-between gap-2">
@@ -2071,26 +2247,26 @@ function renderDetailedExplanationHTML(item) {
         <p class="text-xs text-slate-600">${escapeHtml(parentSent.ja)}</p>
       </div>` : ""}
 
-      <!-- Etymology / Core Image -->
+      <!-- Etymology / Usage -->
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1">
-        <div class="text-xs font-extrabold text-slate-800">語源・コアイメージ・混同注意</div>
+        <div class="text-xs font-extrabold text-slate-800">語源・語法・混同注意解説</div>
         <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(item.etymology)}</p>
       </div>
 
-      <!-- TOEIC / ECL Exam Point -->
+      <!-- TOEIC / ECL Exam Tip -->
       <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 space-y-1">
         <div class="text-xs font-extrabold text-amber-900">TOEIC &amp; ECL 攻略ワンポイント</div>
         <p class="text-xs text-amber-950 leading-relaxed">${escapeHtml(item.examTip)}</p>
       </div>
 
-      <!-- Synonyms with Example & Audio -->
+      <!-- Synonyms -->
       ${synHTML ? `
       <div class="space-y-1.5">
         <div class="text-xs font-extrabold text-emerald-800">同意表現（Synonyms）・例文＆音声</div>
         ${synHTML}
       </div>` : ""}
 
-      <!-- Antonyms with Example & Audio -->
+      <!-- Antonyms -->
       ${antHTML ? `
       <div class="space-y-1.5">
         <div class="text-xs font-extrabold text-rose-800">反対表現（Antonyms）・例文＆音声</div>
@@ -2100,442 +2276,345 @@ function renderDetailedExplanationHTML(item) {
   `;
 }
 
-function renderSrsRatingButtonsHTML(itemId) {
-  return `
-    <div class="pt-3 border-t border-slate-200">
-      <div class="text-[11px] font-bold text-center text-slate-500 mb-2">記憶度を選択して次回復習間隔を設定（SRS）</div>
-      <div class="grid grid-cols-4 gap-1.5">
-        <button onclick="handleSrsAnswer('${itemId}', 'again')" class="touch-btn py-2.5 px-1 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 flex flex-col items-center">
-          <span class="text-xs font-extrabold">もう一度</span>
-          <span class="text-[10px] opacity-80">2分後</span>
-        </button>
-        <button onclick="handleSrsAnswer('${itemId}', 'hard')" class="touch-btn py-2.5 px-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 flex flex-col items-center">
-          <span class="text-xs font-extrabold">曖昧</span>
-          <span class="text-[10px] opacity-80">15分後</span>
-        </button>
-        <button onclick="handleSrsAnswer('${itemId}', 'good')" class="touch-btn py-2.5 px-1 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 flex flex-col items-center">
-          <span class="text-xs font-extrabold">覚えた</span>
-          <span class="text-[10px] opacity-80">間隔延長</span>
-        </button>
-        <button onclick="handleSrsAnswer('${itemId}', 'easy')" class="touch-btn py-2.5 px-1 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 flex flex-col items-center">
-          <span class="text-xs font-extrabold">完璧</span>
-          <span class="text-[10px] opacity-80">大幅延長</span>
-        </button>
-      </div>
-    </div>
-  `;
-}
-
-function handleSrsAnswer(id, quality) {
-  recordSrsResult(id, quality);
-  nextSrsCard(true);
-}
-
-function renderStudyStage() {
-  const stage = document.getElementById("study-stage");
-  let item = VOCAB_DATA.find(v => v.id === appState.currentCardId);
+// ============================================================================
+// 8. TAB 1: SRS FLASHCARD RENDERER
+// ============================================================================
+function renderSrsFlashcard() {
+  const stage = document.getElementById("srs-stage");
+  let item = VOCAB_DATA.find(v => v.id === appState.currentCardId) || pickNextCard(false);
   if (!item) {
-    item = pickNextCard(false);
-  }
-  if (!item) {
-    stage.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">フィルター条件に一致する学習アイテムがありません。</div>`;
+    stage.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">選択条件に一致する項目がありません。</div>`;
     return;
   }
 
-  const mastery = getMasteryPct(item.id);
-  const dueBadge = isItemDue(item.id)
-    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">要復習</span>`
-    : `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">復習済</span>`;
+  const pureEn = getPureEnglishOption(item);
 
-  const metaHeader = `
-    <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-1.5 flex-wrap">
-        ${getTypeBadgeHTML(item.type)}
-        <span class="text-[11px] font-bold text-slate-500">SEC ${item.sec} / 例文#${item.sentId}</span>
-        ${dueBadge}
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <span class="text-[11px] font-extrabold text-sky-700">習熟 ${mastery}%</span>
-        <div class="w-12 h-2 bg-slate-200 rounded-full overflow-hidden">
-          <div class="h-full bg-sky-500" style="width:${mastery}%"></div>
+  stage.innerHTML = `
+    ${buildCardTopBarHTML(item)}
+    <div class="p-4 space-y-4">
+      <div class="text-center py-4 space-y-3">
+        <div class="text-xs font-bold text-slate-400">${escapeHtml(item.pos)}</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight px-2 leading-snug">
+          ${escapeHtml(pureEn)}
+        </h2>
+        <div class="flex justify-center pt-1">
+          <button onclick="speakText('${escapeAttr(pureEn)}')" class="touch-btn px-5 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow-xs">
+            🔊 発音を聴く (${appState.accent})
+          </button>
         </div>
       </div>
-    </div>
-  `;
 
-  // MODE 1: FLASHCARD
-  if (appState.studyMode === "flashcard") {
-    stage.innerHTML = `
-      ${metaHeader}
-      <div class="p-4 space-y-4">
-        <div class="text-center py-4 space-y-3">
-          <div class="text-xs font-bold text-slate-400">${escapeHtml(item.pos)}</div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight px-2 leading-snug">
-            ${escapeHtml(item.term)}
-          </h2>
-          <div class="flex justify-center pt-1">
-            <button onclick="speakText('${escapeAttr(item.term)}')" class="touch-btn px-5 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow-xs">
-              🔊 発音を聴く (${appState.accent})
+      ${!appState.cardRevealed ? `
+        <button onclick="revealSrsCard()" class="touch-btn w-full py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold shadow-md">
+          意味・例文・同意表現/反対表現を表示する
+        </button>
+      ` : `
+        ${buildDetailedExplanationHTML(item)}
+        <div class="pt-3 border-t border-slate-200">
+          <div class="text-[11px] font-bold text-center text-slate-500 mb-2">記憶度を選択して次回復習間隔を設定（SRS）</div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="rateSrsCard('${item.id}', 'again')" class="touch-btn py-2.5 px-1 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 flex flex-col items-center">
+              <span class="text-xs font-extrabold">もう一度</span>
+              <span class="text-[10px] opacity-80">2分後</span>
+            </button>
+            <button onclick="rateSrsCard('${item.id}', 'hard')" class="touch-btn py-2.5 px-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 flex flex-col items-center">
+              <span class="text-xs font-extrabold">曖昧</span>
+              <span class="text-[10px] opacity-80">15分後</span>
+            </button>
+            <button onclick="rateSrsCard('${item.id}', 'good')" class="touch-btn py-2.5 px-1 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 flex flex-col items-center">
+              <span class="text-xs font-extrabold">覚えた</span>
+              <span class="text-[10px] opacity-80">間隔延長</span>
+            </button>
+            <button onclick="rateSrsCard('${item.id}', 'easy')" class="touch-btn py-2.5 px-1 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 flex flex-col items-center">
+              <span class="text-xs font-extrabold">完璧</span>
+              <span class="text-[10px] opacity-80">大幅延長</span>
             </button>
           </div>
         </div>
-
-        ${!appState.cardRevealed ? `
-          <button onclick="revealFlashcard()" class="touch-btn w-full py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold shadow-md">
-            意味・例文・同意表現/反対表現を表示する
-          </button>
-        ` : `
-// Strict separation helpers:
-// Japanese-only meaning extractor (removes any English words or English parenthetical notes)
-function getPureJapaneseMeaning(item) {
-  let m = String(item.meaning || "");
-  // Remove parenthetical notes containing Latin letters, e.g. (＝irrespective of), (on sale 特売で)
-  m = m.replace(/\([^)]*[A-Za-z][^)]*\)/g, "");
-  // Remove standalone English words/phrases separated by spaces or slashes
-  m = m.replace(/\b[A-Za-z][A-Za-z0-9\s\-'/]*\b/g, "");
-  // Clean up extra punctuation/spaces
-  m = m
-    .replace(/[／/]+/g, "／")
-    .replace(/\s*([：:、，。・])\s*/g, "$1")
-    .replace(/^[／\s、，・]+|[／\s、，・]+$/g, "")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-  return m || item.meaning;
+      `}
+    </div>
+  `;
 }
 
-// English-only term extractor (returns pure English term without Japanese text)
-function getPureEnglishTerm(item) {
-  let t = String(item.term || "");
-  // Remove any Japanese characters if present
-  t = t.replace(/[\u3000-\u303F\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]+/g, "").trim();
-  return t || item.term;
+function revealSrsCard() {
+  appState.cardRevealed = true;
+  renderSrsFlashcard();
 }
 
-// Builds a cloze sentence with '____' from the item's parent sentence
-function buildClozeSentence(item) {
-  const parentSent = SENTENCES_DATA.find(s => s.id === item.sentId);
-  if (!parentSent) {
-    return `Please choose the correct English expression for: ${getPureJapaneseMeaning(item)}`;
-  }
-  const primaryTerm = getPureEnglishTerm(item).split("/")[0].trim();
-  const candidates = primaryTerm
-    .replace(/\(.*?\)/g, "")
-    .split(/\s+/)
-    .map(w => w.replace(/[^A-Za-z-]/g, ""))
-    .filter(w => w.length >= 3 && !["someone", "something", "oneself", "one's"].includes(w.toLowerCase()));
-
-  let clozeEn = parentSent.en;
-  let masked = false;
-  for (const cand of candidates) {
-    const stem = cand.length > 5 ? cand.slice(0, cand.length - 1) : cand;
-    const regex = new RegExp(`\\b${escapeRegExp(stem)}[a-zA-Z-]*\\b`, "i");
-    if (regex.test(clozeEn)) {
-      clozeEn = clozeEn.replace(regex, "________");
-      masked = true;
-      break;
-    }
-  }
-  if (!masked) {
-    // Fallback: mask a content word (6+ letters) in the sentence
-    const words = clozeEn.split(/\s+/);
-    const idx = words.findIndex(w => w.replace(/[^A-Za-z]/g, "").length >= 6);
-    if (idx !== -1) {
-      words[idx] = "________";
-      clozeEn = words.join(" ");
-    }
-  }
-  return clozeEn;
+function rateSrsCard(id, quality) {
+  recordSrsResult(id, quality);
+  advanceToNextCard(true);
 }
 
-function escapeRegExp(str) {
-  return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-let currentQuizCache = { key: null, choices: [] };
-function buildQuizChoices(targetItem, subMode) {
-  const cacheKey = `${targetItem.id}__${subMode}`;
-  if (currentQuizCache.key === cacheKey && currentQuizCache.choices.length === 4) {
-    return currentQuizCache.choices;
+// ============================================================================
+// 9. TAB 2: 4-CHOICE QUIZ (STRICTLY SEPARATED JAPANESE vs ENGLISH CHOICES)
+// ============================================================================
+function getQuizChoices(targetItem, subMode) {
+  const key = `${targetItem.id}__${subMode}`;
+  if (quizChoicesCache.key === key && quizChoicesCache.list.length === 4) {
+    return quizChoicesCache.list;
   }
 
-  const sameTypePool = VOCAB_DATA.filter(v => v.id !== targetItem.id && v.type === targetItem.type);
-  const fallbackPool = VOCAB_DATA.filter(v => v.id !== targetItem.id);
-  const source = sameTypePool.length >= 3 ? sameTypePool : fallbackPool;
-
-  const distractors = [];
-  const usedLabels = new Set();
-
-  const formatLabel = (it) => {
-    if (subMode === "en2ja") {
-      return getPureJapaneseMeaning(it);
-    }
-    // Both 'ja2en' and 'cloze' require pure English options
-    return getPureEnglishTerm(it);
+  // Strictly extract ONLY Japanese for en2ja, or ONLY English for ja2en & cloze
+  const extractOptionText = (it) => {
+    return subMode === "en2ja" ? getPureJapaneseOption(it) : getPureEnglishOption(it);
   };
 
-  const correctLabel = formatLabel(targetItem);
-  usedLabels.add(correctLabel.toLowerCase());
+  const correctText = extractOptionText(targetItem);
+  const used = new Set([correctText.toLowerCase()]);
 
-  for (const cand of [...source].sort(() => Math.random() - 0.5)) {
-    const lbl = formatLabel(cand);
-    if (lbl && !usedLabels.has(lbl.toLowerCase())) {
-      usedLabels.add(lbl.toLowerCase());
-      distractors.push({ label: lbl, isCorrect: false });
+  const sameType = VOCAB_DATA.filter(v => v.id !== targetItem.id && v.type === targetItem.type);
+  const others = VOCAB_DATA.filter(v => v.id !== targetItem.id && v.type !== targetItem.type);
+  const candidates = [...sameType.sort(() => Math.random() - 0.5), ...others.sort(() => Math.random() - 0.5)];
+
+  const distractors = [];
+  for (const cand of candidates) {
+    const opt = extractOptionText(cand);
+    if (opt && opt.length > 0 && !used.has(opt.toLowerCase())) {
+      used.add(opt.toLowerCase());
+      distractors.push({ label: opt, isCorrect: false });
       if (distractors.length === 3) break;
     }
   }
 
-  // Fallback if fewer than 3 distinct distractors found
-  if (distractors.length < 3) {
-    for (const cand of fallbackPool) {
-      const lbl = formatLabel(cand);
-      if (lbl && !usedLabels.has(lbl.toLowerCase())) {
-        usedLabels.add(lbl.toLowerCase());
-        distractors.push({ label: lbl, isCorrect: false });
-        if (distractors.length === 3) break;
-      }
-    }
-  }
-
-  const choices = [
-    { label: correctLabel, isCorrect: true },
-    ...distractors
-  ].sort(() => Math.random() - 0.5);
-
-  currentQuizCache = { key: cacheKey, choices };
-  return choices;
+  const list = [{ label: correctText, isCorrect: true }, ...distractors].sort(() => Math.random() - 0.5);
+  quizChoicesCache = { key, list };
+  return list;
 }
-  // MODE 2: 4-CHOICE QUIZ (Strict separation: en2ja / ja2en / cloze)
-  if (appState.studyMode === "quiz") {
-    const subMode = appState.quizSubMode || "en2ja";
-    const choices = buildQuizChoices(item, subMode);
-    const parentSent = SENTENCES_DATA.find(s => s.id === item.sentId);
 
-    let promptBlockHTML = "";
-    if (subMode === "en2ja") {
-      promptBlockHTML = `
-        <div class="text-[11px] font-extrabold text-sky-600 uppercase tracking-wider">英→日：正しい日本語の意味を選択</div>
-        <h2 class="text-2xl font-extrabold text-slate-900">${escapeHtml(getPureEnglishTerm(item))}</h2>
-        <button onclick="speakText('${escapeAttr(getPureEnglishTerm(item))}')" class="touch-btn px-4 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
-          🔊 発音を聴く (${appState.accent})
-        </button>
-      `;
-    } else if (subMode === "ja2en") {
-      promptBlockHTML = `
-        <div class="text-[11px] font-extrabold text-purple-600 uppercase tracking-wider">日→英：該当する英語を選択</div>
-        <div class="text-lg font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl p-3 leading-snug">
-          ${escapeHtml(getPureJapaneseMeaning(item))}
-        </div>
-      `;
-    } else {
-      // 'cloze'
-      const clozeEn = buildClozeSentence(item);
-      promptBlockHTML = `
-        <div class="text-[11px] font-extrabold text-amber-600 uppercase tracking-wider">例文穴埋め：空欄（________）に入る英語を選択</div>
-        <p class="text-base font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 leading-relaxed text-left">
-          ${escapeHtml(clozeEn)}
-        </p>
-        ${parentSent ? `
-        <button onclick="speakText('${escapeAttr(parentSent.en)}')" class="touch-btn px-4 py-1.5 rounded-full bg-sky-600 text-white text-xs font-extrabold shadow-xs">
-          🔊 元の例文音声を聴く (${appState.accent})
-        </button>` : ""}
-      `;
-    }
-
-    stage.innerHTML = `
-      ${metaHeader}
-      <div class="p-4 space-y-3.5">
-        <div class="text-center py-2 space-y-2.5">
-          ${promptBlockHTML}
-        </div>
-
-        <div class="space-y-2">
-          ${choices.map((ch, idx) => {
-            let btnClass = "bg-white hover:bg-slate-50 border-slate-200 text-slate-800";
-            if (appState.quizAnswered) {
-              if (ch.isCorrect) {
-                btnClass = "bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-500/30";
-              } else if (idx === appState.quizChoiceIdx) {
-                btnClass = "bg-rose-50 border-rose-500 text-rose-950";
-              } else {
-                btnClass = "bg-slate-50 border-slate-200 text-slate-400 opacity-70";
-              }
-            }
-            return `
-              <button onclick="submitQuizChoice(${idx}, ${ch.isCorrect}, '${item.id}')" ${appState.quizAnswered ? "disabled" : ""} class="touch-btn w-full text-left p-3.5 rounded-2xl border-2 text-xs sm:text-sm font-bold transition-all ${btnClass}">
-                <span class="inline-block w-5 text-slate-400 font-extrabold">${idx + 1}.</span>
-                <span>${escapeHtml(ch.label)}</span>
-              </button>
-            `;
-          }).join("")}
-        </div>
-
-        ${appState.quizAnswered ? `
-          ${renderDetailedExplanationHTML(item)}
-          <button onclick="nextSrsCard(true)" class="touch-btn w-full py-3.5 rounded-2xl bg-slate-900 text-white text-sm font-extrabold shadow-md mt-2">
-            次の問題へ進む →
-          </button>
-        ` : ""}
-      </div>
-    `;
+function renderQuizStage() {
+  const stage = document.getElementById("quiz-stage");
+  let item = VOCAB_DATA.find(v => v.id === appState.currentCardId) || pickNextCard(false);
+  if (!item) {
+    stage.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">選択条件に一致する項目がありません。</div>`;
     return;
   }
-  renderStudyStage();
-}
 
-function normalizeAnswer(str) {
-  return str.toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
-}
+  const subMode = appState.quizSubMode;
+  const choices = getQuizChoices(item, subMode);
+  const pureEn = getPureEnglishOption(item);
+  const pureJa = getPureJapaneseOption(item);
+  const parentSent = SENTENCES_DATA.find(s => s.id === item.sentId);
 
-function checkTypingAnswer(itemId) {
-  const inputEl = document.getElementById("typing-input");
-  const fbEl = document.getElementById("typing-feedback");
-  const item = VOCAB_DATA.find(v => v.id === itemId);
-  if (!inputEl || !item) return;
-
-  const userVal = normalizeAnswer(inputEl.value);
-  const targetPrimary = normalizeAnswer(item.term.split("/")[0].replace(/\(.*?\)/g, ""));
-  const isCorrect = userVal.length > 0 && (userVal === targetPrimary || (normalizeAnswer(item.term).includes(userVal) && userVal.length >= Math.max(3, targetPrimary.length - 2)));
-
-  appState.typingAnswered = true;
-  speakText(item.term);
-
-  if (isCorrect) {
-    recordSrsResult(itemId, "good");
-    fbEl.innerHTML = `
-      <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs font-extrabold mb-2">
-        正解！ 正答: ${escapeHtml(item.term)}
+  let promptHTML = "";
+  if (subMode === "en2ja") {
+    promptHTML = `
+      <div class="text-[11px] font-extrabold text-sky-600 uppercase tracking-wider">英→日：正しい日本語の意味を選択</div>
+      <h2 class="text-2xl font-extrabold text-slate-900 px-2">${escapeHtml(pureEn)}</h2>
+      <button onclick="speakText('${escapeAttr(pureEn)}')" class="touch-btn px-4 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
+        🔊 発音を聴く (${appState.accent})
+      </button>
+    `;
+  } else if (subMode === "ja2en") {
+    promptHTML = `
+      <div class="text-[11px] font-extrabold text-purple-600 uppercase tracking-wider">日→英：該当する英語表現を選択</div>
+      <div class="text-base sm:text-lg font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 leading-snug">
+        ${escapeHtml(pureJa)}
       </div>
-      ${renderDetailedExplanationHTML(item)}
-      <button onclick="nextSrsCard(true)" class="touch-btn w-full py-3.5 rounded-2xl bg-slate-900 text-white text-sm font-extrabold mt-3">次の問題へ →</button>
     `;
   } else {
-    recordSrsResult(itemId, "again");
-    fbEl.innerHTML = `
-      <div class="p-3 rounded-2xl bg-rose-50 border border-rose-300 text-rose-950 text-xs font-extrabold mb-2">
-        惜しい！ 正答: ${escapeHtml(item.term)}
-      </div>
-      ${renderDetailedExplanationHTML(item)}
-      <button onclick="nextSrsCard(true)" class="touch-btn w-full py-3.5 rounded-2xl bg-slate-900 text-white text-sm font-extrabold mt-3">次の問題へ →</button>
+    const clozeText = buildClozeSentence(item);
+    promptHTML = `
+      <div class="text-[11px] font-extrabold text-amber-600 uppercase tracking-wider">例文穴埋め：空欄に入る英語を選択</div>
+      <p class="text-base font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 leading-relaxed text-left">
+        ${escapeHtml(clozeText)}
+      </p>
+      ${parentSent ? `
+      <button onclick="speakText('${escapeAttr(parentSent.en)}')" class="touch-btn px-4 py-1.5 rounded-full bg-sky-600 text-white text-xs font-extrabold shadow-xs">
+        🔊 例文音声を聴く (${appState.accent})
+      </button>` : ""}
     `;
   }
+
+  stage.innerHTML = `
+    ${buildCardTopBarHTML(item)}
+    <div class="p-4 space-y-3.5">
+      <div class="text-center py-2 space-y-2.5">
+        ${promptHTML}
+      </div>
+
+      <div class="space-y-2">
+        ${choices.map((ch, idx) => {
+          let cls = "bg-white hover:bg-slate-50 border-slate-200 text-slate-800";
+          if (appState.quizAnswered) {
+            if (ch.isCorrect) {
+              cls = "bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-500/30";
+            } else if (idx === appState.quizChoiceIdx) {
+              cls = "bg-rose-50 border-rose-500 text-rose-950";
+            } else {
+              cls = "bg-slate-50 border-slate-200 text-slate-400 opacity-70";
+            }
+          }
+          return `
+            <button onclick="submitQuizChoice(${idx}, ${ch.isCorrect}, '${item.id}')" ${appState.quizAnswered ? "disabled" : ""} class="touch-btn w-full text-left p-3.5 rounded-2xl border-2 text-xs sm:text-sm font-bold transition-all ${cls}">
+              <span class="inline-block w-5 text-slate-400 font-extrabold">${idx + 1}.</span>
+              <span>${escapeHtml(ch.label)}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+
+      ${appState.quizAnswered ? `
+        ${buildDetailedExplanationHTML(item)}
+        <button onclick="advanceToNextCard(true)" class="touch-btn w-full py-3.5 rounded-2xl bg-slate-900 text-white text-sm font-extrabold shadow-md mt-2">
+          次の問題へ進む →
+        </button>
+      ` : ""}
+    </div>
+  `;
 }
 
-function revealTypingAnswer(itemId) {
-  const fbEl = document.getElementById("typing-feedback");
+function submitQuizChoice(idx, isCorrect, itemId) {
+  if (appState.quizAnswered) return;
+  appState.quizAnswered = true;
+  appState.quizChoiceIdx = idx;
   const item = VOCAB_DATA.find(v => v.id === itemId);
-  if (!item || !fbEl) return;
-  appState.typingAnswered = true;
-  speakText(item.term);
-  recordSrsResult(itemId, "again");
-  fbEl.innerHTML = `
-    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-extrabold mb-2">
-      正答: ${escapeHtml(item.term)}
+  if (item) speakText(getPureEnglishOption(item));
+  recordSrsResult(itemId, isCorrect ? "good" : "again");
+  renderQuizStage();
+}
+
+// ============================================================================
+// 10. TAB 3: LISTENING & SPELLING TEST
+// ============================================================================
+function renderTypingStage() {
+  const stage = document.getElementById("typing-stage");
+  let item = VOCAB_DATA.find(v => v.id === appState.currentCardId) || pickNextCard(false);
+  if (!item) {
+    stage.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">選択条件に一致する項目がありません。</div>`;
+    return;
+  }
+
+  const pureEn = getPureEnglishOption(item);
+  const pureJa = getPureJapaneseOption(item);
+  const firstWord = pureEn.split("/")[0].trim();
+
+  stage.innerHTML = `
+    ${buildCardTopBarHTML(item)}
+    <div class="p-4 space-y-4">
+      <div class="text-center space-y-2.5 py-2">
+        <div class="text-xs font-extrabold text-sky-600">聴解・スペル入力テスト</div>
+        <button onclick="speakText('${escapeAttr(pureEn)}')" class="touch-btn px-6 py-3 rounded-full bg-sky-600 text-white text-xs font-extrabold shadow-sm">
+          🔊 音声を再生する (${appState.accent})
+        </button>
+        <p class="text-sm font-bold text-slate-800 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+          意味ヒント: ${escapeHtml(pureJa)}
+        </p>
+        <div class="text-[11px] font-bold text-slate-400">
+          文字数ヒント: ${firstWord.length}文字（頭文字: ${escapeHtml(firstWord[0])}...）
+        </div>
+      </div>
+
+      <form onsubmit="event.preventDefault(); checkTypingInput('${item.id}');" class="space-y-2.5">
+        <input id="typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="ここに英語を入力..." class="w-full h-12 px-4 rounded-2xl border-2 border-slate-300 focus:border-sky-500 focus:outline-none text-base font-bold text-slate-900" />
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="revealTypingInput('${item.id}')" class="touch-btn py-3 rounded-2xl bg-slate-100 text-slate-700 text-xs font-extrabold">
+            答えを見る
+          </button>
+          <button type="submit" class="touch-btn py-3 rounded-2xl bg-slate-900 text-white text-xs font-extrabold">
+            回答を判定する
+          </button>
+        </div>
+      </form>
+
+      <div id="typing-feedback"></div>
     </div>
-    ${renderDetailedExplanationHTML(item)}
-    <button onclick="nextSrsCard(true)" class="touch-btn w-full py-3.5 rounded-2xl bg-slate-900 text-white text-sm font-extrabold mt-3">次の問題へ →</button>
+  `;
+}
+
+function normalizeStr(s) {
+  return String(s).toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function checkTypingInput(itemId) {
+  const input = document.getElementById("typing-input");
+  const fb = document.getElementById("typing-feedback");
+  const item = VOCAB_DATA.find(v => v.id === itemId);
+  if (!input || !fb || !item) return;
+
+  const userVal = normalizeStr(input.value);
+  const pureEn = getPureEnglishOption(item);
+  const primary = normalizeStr(pureEn.split("/")[0].replace(/\(.*?\)/g, ""));
+  const ok = userVal.length > 0 && (userVal === primary || (normalizeStr(pureEn).includes(userVal) && userVal.length >= Math.max(3, primary.length - 2)));
+
+  speakText(pureEn);
+  recordSrsResult(itemId, ok ? "good" : "again");
+
+  fb.innerHTML = `
+    <div class="p-3 rounded-2xl ${ok ? "bg-emerald-50 border-emerald-300 text-emerald-950" : "bg-rose-50 border-rose-300 text-rose-950"} border text-xs font-extrabold mb-2">
+      ${ok ? "正解！" : "不正解"} 正答: ${escapeHtml(pureEn)}
+    </div>
+    ${buildDetailedExplanationHTML(item)}
+    <button onclick="advanceToNextCard(true)" class="touch-btn w-full py-3.5 rounded-2xl bg-slate-900 text-white text-sm font-extrabold mt-3">
+      次の問題へ進む →
+    </button>
+  `;
+}
+
+function revealTypingInput(itemId) {
+  const fb = document.getElementById("typing-feedback");
+  const item = VOCAB_DATA.find(v => v.id === itemId);
+  if (!fb || !item) return;
+  const pureEn = getPureEnglishOption(item);
+  speakText(pureEn);
+  recordSrsResult(itemId, "again");
+
+  fb.innerHTML = `
+    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-extrabold mb-2">
+      正答: ${escapeHtml(pureEn)}
+    </div>
+    ${buildDetailedExplanationHTML(item)}
+    <button onclick="advanceToNextCard(true)" class="touch-btn w-full py-3.5 rounded-2xl bg-slate-900 text-white text-sm font-extrabold mt-3">
+      次の問題へ進む →
+    </button>
   `;
 }
 
 // ============================================================================
-// 7. FILTER & MODE CONTROLS
+// 11. TAB 4: ALL 62 SENTENCES, MASTER DICTIONARY & SRS PROGRESS
 // ============================================================================
-function setFilterType(type) {
-  appState.filterType = type;
-  document.querySelectorAll(".ftype-btn").forEach(btn => {
-    const active = btn.dataset.ftype === type;
-    btn.className = `ftype-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 ${active ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`;
+function setLibSubTab(sub) {
+  appState.libSubTab = sub;
+  ["sentences", "dict", "stats"].forEach(k => {
+    const btn = document.getElementById("lib-btn-" + k);
+    btn.className = `touch-btn py-2 px-2 rounded-xl text-xs ${k === sub ? "font-extrabold bg-slate-900 text-white" : "font-bold bg-slate-100 text-slate-700"}`;
+    document.getElementById("lib-content-" + k).classList.toggle("hidden", k !== sub);
   });
-  nextSrsCard(false);
+  document.getElementById("lib-ctrl-sentences").classList.toggle("hidden", sub !== "sentences");
+  document.getElementById("lib-ctrl-dict").classList.toggle("hidden", sub !== "dict");
+
+  if (sub === "sentences") renderSentencesList();
+  if (sub === "dict") renderDictionary();
+  if (sub === "stats") renderStatsView();
 }
 
-function setFilterSec(sec) {
-  appState.filterSec = sec;
-  document.querySelectorAll(".fsec-btn").forEach(btn => {
-    const active = Number(btn.dataset.fsec) === sec;
-    btn.className = `fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 ${active ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-700"}`;
-  });
-  nextSrsCard(false);
-}
-
-function setStudyMode(mode) {
-  appState.studyMode = mode;
-  ["flashcard", "quiz", "typing"].forEach(m => {
-    const btn = document.getElementById("mode-" + m);
-    if (m === mode) {
-      btn.className = "touch-btn py-2 px-2 rounded-xl text-xs font-extrabold bg-sky-50 text-sky-700 border-2 border-sky-500";
-    } else {
-      btn.className = "touch-btn py-2 px-2 rounded-xl text-xs font-bold bg-slate-50 text-slate-600 border border-slate-200";
-    }
-  });
-  const subBar = document.getElementById("quiz-submode-bar");
-  if (subBar) {
-    subBar.classList.toggle("hidden", mode !== "quiz");
-  }
-  appState.cardRevealed = false;
-  appState.quizAnswered = false;
-  appState.typingAnswered = false;
-  renderStudyStage();
-}
-
-function setQuizSubMode(subMode) {
-  appState.quizSubMode = subMode;
-  document.querySelectorAll(".qsub-btn").forEach(btn => {
-    const active = btn.dataset.qsub === subMode;
-    btn.className = `qsub-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-extrabold shrink-0 ${active ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-700"}`;
-  });
-  appState.quizAnswered = false;
-  appState.quizChoiceIdx = null;
-  renderStudyStage();
-}
-
-function toggleQueueScope() {
-  appState.dueOnly = !appState.dueOnly;
-  const btn = document.getElementById("btn-queue-scope");
-  if (appState.dueOnly) {
-    btn.textContent = "復習優先モード";
-    btn.className = "touch-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300";
-  } else {
-    btn.textContent = "全アイテム循環";
-    btn.className = "touch-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-sky-100 text-sky-900 border border-sky-300";
-  }
-  nextSrsCard(false);
-}
-
-// ============================================================================
-// 8. TAB 2: ALL 62 SENTENCES READER
-// ============================================================================
 function setSentenceSec(sec) {
   appState.sentenceSec = sec;
   document.querySelectorAll(".ssec-btn").forEach(btn => {
     const active = Number(btn.dataset.ssec) === sec;
-    btn.className = `ssec-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 ${active ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`;
+    btn.className = `ssec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 ${active ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-700"}`;
   });
-  renderSentences();
+  renderSentencesList();
 }
 
 function toggleAllTranslations() {
   appState.showAllJa = !appState.showAllJa;
-  renderSentences();
+  renderSentencesList();
 }
 
-function renderSentences() {
-  const container = document.getElementById("sentences-list");
+function renderSentencesList() {
+  const container = document.getElementById("lib-content-sentences");
   const list = SENTENCES_DATA.filter(s => appState.sentenceSec === 0 || s.sec === appState.sentenceSec);
 
   container.innerHTML = list.map(s => {
-    const linkedVocab = VOCAB_DATA.filter(v => v.sentId === s.id);
-    const chipsHTML = linkedVocab.map(v => {
-      const chipColor = v.type === "idiom"
+    const linked = VOCAB_DATA.filter(v => v.sentId === s.id);
+    const chips = linked.map(v => {
+      const cls = v.type === "idiom"
         ? "bg-amber-50 text-amber-950 border-amber-300"
         : v.type === "deriv"
           ? "bg-purple-50 text-purple-950 border-purple-300"
           : "bg-sky-50 text-sky-950 border-sky-300";
-      return `
-        <button onclick="openDetailModal('${v.id}')" class="touch-btn px-2.5 py-1 rounded-xl border text-[11px] font-extrabold ${chipColor}">
-          ${escapeHtml(v.term)}
-        </button>
-      `;
+      return `<button onclick="openDetailModal('${v.id}')" class="touch-btn px-2.5 py-1 rounded-xl border text-[11px] font-extrabold ${cls}">${escapeHtml(getPureEnglishOption(v))}</button>`;
     }).join("");
 
     return `
@@ -2551,7 +2630,6 @@ function renderSentences() {
         </div>
 
         <p class="text-base font-extrabold text-slate-900 leading-relaxed">${escapeHtml(s.en)}</p>
-
         ${appState.showAllJa ? `<p class="text-xs font-medium text-slate-700 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">${escapeHtml(s.ja)}</p>` : ""}
 
         <div class="space-y-1.5 pt-1">
@@ -2563,10 +2641,10 @@ function renderSentences() {
           </div>
         </div>
 
-        ${chipsHTML ? `
+        ${chips ? `
           <div class="pt-1.5 border-t border-slate-100">
             <div class="text-[10px] font-bold text-slate-400 mb-1.5">収録語彙・派生語・イディオム（タップで詳細＆同意/反対語音声）</div>
-            <div class="flex flex-wrap gap-1.5">${chipsHTML}</div>
+            <div class="flex flex-wrap gap-1.5">${chips}</div>
           </div>
         ` : ""}
       </article>
@@ -2574,9 +2652,6 @@ function renderSentences() {
   }).join("");
 }
 
-// ============================================================================
-// 9. TAB 3: DICTIONARY & INDEX
-// ============================================================================
 function setDictType(type) {
   appState.dictType = type;
   document.querySelectorAll(".dtype-btn").forEach(btn => {
@@ -2591,70 +2666,187 @@ function setDictType(type) {
 }
 
 function renderDictionary() {
-  const query = (document.getElementById("dict-search")?.value || "").toLowerCase().trim();
+  const q = (document.getElementById("dict-search")?.value || "").toLowerCase().trim();
   const filtered = VOCAB_DATA.filter(item => {
     if (appState.dictType === "weak") {
       if (getMasteryPct(item.id) >= 60) return false;
     } else if (appState.dictType !== "all") {
       if (item.type !== appState.dictType) return false;
     }
-    if (!query) return true;
+    if (!q) return true;
     return (
-      item.term.toLowerCase().includes(query) ||
-      item.meaning.toLowerCase().includes(query) ||
-      item.etymology.toLowerCase().includes(query) ||
-      item.examTip.toLowerCase().includes(query)
+      item.term.toLowerCase().includes(q) ||
+      item.meaning.toLowerCase().includes(q) ||
+      item.etymology.toLowerCase().includes(q) ||
+      item.examTip.toLowerCase().includes(q)
     );
   });
 
-  document.getElementById("dict-count-label").textContent = `${filtered.length}件表示（全${VOCAB_DATA.length}アイテム中）`;
-
-  const listEl = document.getElementById("dict-list");
-  listEl.innerHTML = filtered.map(item => {
-    const pct = getMasteryPct(item.id);
-    return `
-      <div class="bg-white rounded-2xl p-3.5 shadow-xs border border-slate-200 flex items-center justify-between gap-2.5">
-        <div onclick="openDetailModal('${item.id}')" class="min-w-0 flex-1 cursor-pointer space-y-1">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            ${getTypeBadgeHTML(item.type)}
-            <span class="text-[10px] font-bold text-slate-400">SEC ${item.sec} (#${item.sentId})</span>
-            <span class="text-[10px] font-extrabold text-sky-700">習熟 ${pct}%</span>
+  const container = document.getElementById("lib-content-dict");
+  container.innerHTML = `
+    <div class="text-xs font-bold text-slate-500 px-1">${filtered.length}件表示（全${VOCAB_DATA.length}ユニット中）</div>
+    ${filtered.map(item => {
+      const pct = getMasteryPct(item.id);
+      const pureEn = getPureEnglishOption(item);
+      const pureJa = getPureJapaneseOption(item);
+      return `
+        <div class="bg-white rounded-2xl p-3.5 shadow-xs border border-slate-200 flex items-center justify-between gap-2.5">
+          <div onclick="openDetailModal('${item.id}')" class="min-w-0 flex-1 cursor-pointer space-y-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${getTypeBadgeHTML(item.type)}
+              <span class="text-[10px] font-bold text-slate-400">SEC ${item.sec} (#${item.sentId})</span>
+              <span class="text-[10px] font-extrabold text-sky-700">習熟 ${pct}%</span>
+            </div>
+            <div class="text-base font-extrabold text-slate-900 truncate">${escapeHtml(pureEn)}</div>
+            <div class="text-xs text-slate-600 truncate">${escapeHtml(pureJa)}</div>
           </div>
-          <div class="text-base font-extrabold text-slate-900 truncate">${escapeHtml(item.term)}</div>
-          <div class="text-xs text-slate-600 line-clamp-1">${escapeHtml(item.meaning)}</div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="speakText('${escapeAttr(pureEn)}')" class="touch-btn w-11 h-11 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center font-bold">
+              🔊
+            </button>
+            <button onclick="openDetailModal('${item.id}')" class="touch-btn px-3 h-11 rounded-xl bg-slate-900 text-white text-xs font-bold">
+              詳細
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="speakText('${escapeAttr(item.term)}')" class="touch-btn w-11 h-11 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center font-bold" title="発音再生">
-            🔊
-          </button>
-          <button onclick="openDetailModal('${item.id}')" class="touch-btn px-3 h-11 rounded-xl bg-slate-900 text-white text-xs font-bold">
-            詳細
-          </button>
+      `;
+    }).join("")}
+  `;
+}
+
+function renderStatsView() {
+  const total = VOCAB_DATA.length;
+  const mastered = VOCAB_DATA.filter(v => getMasteryPct(v.id) >= 80).length;
+  const due = VOCAB_DATA.filter(v => isItemDue(v.id)).length;
+
+  const cats = [
+    { key: "core", label: "基本見出し語", color: "bg-sky-500" },
+    { key: "deriv", label: "派生・関連語", color: "bg-purple-500" },
+    { key: "idiom", label: "イディオム・熟語", color: "bg-amber-500" }
+  ];
+
+  const catHTML = cats.map(c => {
+    const items = VOCAB_DATA.filter(v => v.type === c.key);
+    const avg = items.length ? Math.round(items.reduce((a, v) => a + getMasteryPct(v.id), 0) / items.length) : 0;
+    const m = items.filter(v => getMasteryPct(v.id) >= 80).length;
+    return `
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
+        <div class="flex justify-between text-xs font-bold">
+          <span>${c.label} (${m}/${items.length}習得)</span>
+          <span>${avg}%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div class="h-full ${c.color}" style="width:${avg}%"></div>
         </div>
       </div>
     `;
   }).join("");
+
+  document.getElementById("lib-content-stats").innerHTML = `
+    <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-4">
+      <h2 class="text-sm font-extrabold text-slate-900">iKnow!式 SRS 学習進捗レポート</h2>
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="bg-sky-50 border border-sky-100 rounded-2xl p-3">
+          <div class="text-[11px] font-bold text-sky-700">総収録ユニット</div>
+          <div class="text-xl font-extrabold text-slate-900 mt-0.5">${total}</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3">
+          <div class="text-[11px] font-bold text-emerald-700">習得済 (80%+)</div>
+          <div class="text-xl font-extrabold text-emerald-700 mt-0.5">${mastered}</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-100 rounded-2xl p-3">
+          <div class="text-[11px] font-bold text-amber-700">今日の復習</div>
+          <div class="text-xl font-extrabold text-amber-600 mt-0.5">${due}</div>
+        </div>
+      </div>
+      <div class="space-y-2">${catHTML}</div>
+      <div class="pt-2 border-t border-slate-100 space-y-2">
+        <button onclick="speakText('Cleared for takeoff. Let us master all sixty-two sentences.', true)" class="touch-btn w-full py-3 rounded-xl bg-sky-600 text-white text-xs font-extrabold">
+          🔊 iPhone Safari 音声再生テスト
+        </button>
+        <button onclick="openConfirmModal()" class="touch-btn w-full py-2.5 rounded-xl bg-slate-100 text-rose-600 text-xs font-bold border border-slate-200">
+          学習履歴を初期化する
+        </button>
+      </div>
+    </div>
+  `;
 }
 
 // ============================================================================
-// 10. DETAIL MODAL, STATS & TAB NAVIGATION
+// 12. NAVIGATION, FILTERS, MODALS & UTILITIES
 // ============================================================================
+function switchTab(tab) {
+  appState.activeTab = tab;
+  ["srs", "quiz", "typing", "library"].forEach(t => {
+    document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+    const nav = document.getElementById("nav-" + t);
+    nav.className = `touch-btn flex flex-col items-center justify-center py-1 ${t === tab ? "text-sky-600" : "text-slate-400"}`;
+  });
+  document.getElementById("global-filter-bar").classList.toggle("hidden", tab === "library");
+  renderActiveTab();
+}
+
+function renderActiveTab() {
+  if (appState.activeTab === "srs") renderSrsFlashcard();
+  else if (appState.activeTab === "quiz") renderQuizStage();
+  else if (appState.activeTab === "typing") renderTypingStage();
+  else if (appState.activeTab === "library") setLibSubTab(appState.libSubTab);
+}
+
+function setFilterType(type) {
+  appState.filterType = type;
+  document.querySelectorAll(".ftype-btn").forEach(btn => {
+    const active = btn.dataset.ftype === type;
+    btn.className = `ftype-btn touch-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 ${active ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`;
+  });
+  pickNextCard(false);
+  renderActiveTab();
+}
+
+function setFilterSec(sec) {
+  appState.filterSec = sec;
+  document.querySelectorAll(".fsec-btn").forEach(btn => {
+    const active = Number(btn.dataset.fsec) === sec;
+    btn.className = `fsec-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 ${active ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-700"}`;
+  });
+  pickNextCard(false);
+  renderActiveTab();
+}
+
+function toggleDueScope() {
+  appState.dueOnly = !appState.dueOnly;
+  pickNextCard(false);
+  renderActiveTab();
+}
+
+function setQuizSubMode(subMode) {
+  appState.quizSubMode = subMode;
+  document.querySelectorAll(".qsub-btn").forEach(btn => {
+    const active = btn.dataset.qsub === subMode;
+    btn.className = `qsub-btn touch-btn px-3 py-1.5 rounded-xl text-xs shrink-0 ${active ? "font-extrabold bg-sky-600 text-white" : "font-bold bg-slate-100 text-slate-700"}`;
+  });
+  appState.quizAnswered = false;
+  appState.quizChoiceIdx = null;
+  quizChoicesCache = { key: null, list: [] };
+  renderQuizStage();
+}
+
 function openDetailModal(itemId) {
   const item = VOCAB_DATA.find(v => v.id === itemId);
   if (!item) return;
-
+  const pureEn = getPureEnglishOption(item);
   document.getElementById("modal-badge").textContent = `SECTION ${item.sec} / 例文 #${item.sentId} 詳細解説`;
   document.getElementById("modal-body").innerHTML = `
     <div class="flex items-center justify-between gap-2">
       <div>
         ${getTypeBadgeHTML(item.type)}
-        <h3 class="text-2xl font-extrabold text-slate-900 mt-1.5">${escapeHtml(item.term)}</h3>
+        <h3 class="text-xl font-extrabold text-slate-900 mt-1.5">${escapeHtml(pureEn)}</h3>
       </div>
-      <button onclick="speakText('${escapeAttr(item.term)}')" class="touch-btn px-4 py-2.5 rounded-full bg-sky-600 text-white text-xs font-extrabold shrink-0">
+      <button onclick="speakText('${escapeAttr(pureEn)}')" class="touch-btn px-4 py-2.5 rounded-full bg-sky-600 text-white text-xs font-extrabold shrink-0">
         🔊 発音 (${appState.accent})
       </button>
     </div>
-    ${renderDetailedExplanationHTML(item)}
+    ${buildDetailedExplanationHTML(item)}
   `;
   document.getElementById("detail-modal").classList.remove("hidden");
 }
@@ -2663,96 +2855,7 @@ function closeDetailModal() {
   document.getElementById("detail-modal").classList.add("hidden");
 }
 
-function updateGlobalProgress() {
-  const total = VOCAB_DATA.length;
-  let sumPct = 0;
-  let masteredCount = 0;
-  let dueCount = 0;
-
-  VOCAB_DATA.forEach(v => {
-    const pct = getMasteryPct(v.id);
-    sumPct += pct;
-    if (pct >= 80) masteredCount++;
-    if (isItemDue(v.id)) dueCount++;
-  });
-
-  const avgPct = total > 0 ? Math.round(sumPct / total) : 0;
-  document.getElementById("header-mastery-pct").textContent = avgPct + "%";
-  document.getElementById("header-mastered-count").textContent = masteredCount;
-  document.getElementById("header-total-count").textContent = total;
-  document.getElementById("header-due-count").textContent = dueCount;
-  document.getElementById("header-progress-bar").style.width = avgPct + "%";
-}
-
-function renderStats() {
-  const total = VOCAB_DATA.length;
-  const mastered = VOCAB_DATA.filter(v => getMasteryPct(v.id) >= 80).length;
-  const due = VOCAB_DATA.filter(v => isItemDue(v.id)).length;
-
-  document.getElementById("stat-total").textContent = total;
-  document.getElementById("stat-mastered").textContent = mastered;
-  document.getElementById("stat-due").textContent = due;
-
-  const categories = [
-    { key: "core", label: "基本見出し語", color: "bg-sky-500" },
-    { key: "deriv", label: "派生語・混同注意語", color: "bg-purple-500" },
-    { key: "idiom", label: "イディオム・熟語・定型構文", color: "bg-amber-500" }
-  ];
-
-  document.getElementById("stat-breakdown").innerHTML = categories.map(cat => {
-    const items = VOCAB_DATA.filter(v => v.type === cat.key);
-    const avg = items.length ? Math.round(items.reduce((acc, v) => acc + getMasteryPct(v.id), 0) / items.length) : 0;
-    const mCount = items.filter(v => getMasteryPct(v.id) >= 80).length;
-    return `
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
-        <div class="flex justify-between text-xs font-bold">
-          <span class="text-slate-800">${cat.label} (${mCount}/${items.length}習得)</span>
-          <span class="text-slate-900">${avg}%</span>
-        </div>
-        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-          <div class="h-full ${cat.color}" style="width:${avg}%"></div>
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  document.getElementById("stat-sec-breakdown").innerHTML = [1, 2, 3, 4, 5].map(sec => {
-    const items = VOCAB_DATA.filter(v => v.sec === sec);
-    const avg = items.length ? Math.round(items.reduce((acc, v) => acc + getMasteryPct(v.id), 0) / items.length) : 0;
-    const mCount = items.filter(v => getMasteryPct(v.id) >= 80).length;
-    return `
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1">
-        <div class="flex justify-between text-xs font-bold">
-          <span class="text-slate-700">SECTION ${sec} (${mCount}/${items.length}習得)</span>
-          <span class="text-slate-900">${avg}%</span>
-        </div>
-        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-          <div class="h-full bg-emerald-500" style="width:${avg}%"></div>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-function switchTab(tabName) {
-  ["srs", "sentences", "dict", "stats"].forEach(t => {
-    document.getElementById("view-" + t).classList.toggle("hidden", t !== tabName);
-    const navBtn = document.getElementById("nav-" + t);
-    navBtn.className = `touch-btn flex flex-col items-center justify-center py-1 ${t === tabName ? "text-sky-600" : "text-slate-400"}`;
-  });
-
-  if (tabName === "srs") {
-    renderStudyStage();
-  } else if (tabName === "sentences") {
-    renderSentences();
-  } else if (tabName === "dict") {
-    renderDictionary();
-  } else if (tabName === "stats") {
-    renderStats();
-  }
-}
-
-function confirmResetProgress() {
+function openConfirmModal() {
   document.getElementById("confirm-modal").classList.remove("hidden");
 }
 
@@ -2766,9 +2869,28 @@ function executeResetProgress() {
   loadState();
   closeConfirmModal();
   updateGlobalProgress();
-  renderStats();
-  nextSrsCard(false);
+  pickNextCard(false);
+  renderActiveTab();
   showToast("学習履歴を初期化しました");
+}
+
+function updateGlobalProgress() {
+  const total = VOCAB_DATA.length;
+  let sum = 0;
+  let mastered = 0;
+  let due = 0;
+  VOCAB_DATA.forEach(v => {
+    const pct = getMasteryPct(v.id);
+    sum += pct;
+    if (pct >= 80) mastered++;
+    if (isItemDue(v.id)) due++;
+  });
+  const avg = total ? Math.round(sum / total) : 0;
+  document.getElementById("header-mastery-pct").textContent = avg + "%";
+  document.getElementById("header-mastered-count").textContent = mastered;
+  document.getElementById("header-total-count").textContent = total;
+  document.getElementById("header-due-count").textContent = due;
+  document.getElementById("header-progress-bar").style.width = avg + "%";
 }
 
 let toastTimer = null;
@@ -2794,18 +2916,14 @@ function escapeAttr(str) {
   return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
 }
 
-// ============================================================================
-// 11. INITIALIZATION ON WINDOW LOAD
-// ============================================================================
 window.addEventListener("DOMContentLoaded", () => {
   loadState();
   document.getElementById("accent-label").textContent = appState.accent;
   document.getElementById("rate-label").textContent = appState.rate.toFixed(1) + "x";
   updateGlobalProgress();
   pickNextCard(false);
-  renderStudyStage();
+  renderActiveTab();
 
-  // Unlock iPhone Safari Web Speech API on first touch/click
   document.body.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
   document.body.addEventListener("click", unlockAudio, { once: true });
 });
