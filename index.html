@@ -146,21 +146,13 @@
             聴解・スペル
           </button>
         </div>
-      </div>
 
-      <!-- Queue Status & Quick Controls -->
-      <div class="flex items-center justify-between px-1 gap-2">
-        <div class="text-xs text-slate-600 font-medium">
-          抽出: <span id="queue-filtered-total" class="font-extrabold text-slate-900">0</span>件 /
-          復習待ち: <span id="queue-due-num" class="font-extrabold text-amber-600">0</span>件
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button onclick="toggleQueueScope()" id="btn-queue-scope" class="touch-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
-            復習優先モード
-          </button>
-          <button onclick="nextSrsCard(true)" class="touch-btn px-3 py-1 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">
-            スキップ →
-          </button>
+        <!-- Row 4: 4-Choice Quiz Sub-Mode Selector (Visible when quiz mode is active) -->
+        <div id="quiz-submode-bar" class="hidden pt-1.5 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] font-extrabold text-sky-700 shrink-0 mr-0.5">出題形式:</span>
+          <button onclick="setQuizSubMode('en2ja')" data-qsub="en2ja" class="qsub-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-extrabold shrink-0 bg-sky-600 text-white">英→日（意味当て）</button>
+          <button onclick="setQuizSubMode('ja2en')" data-qsub="ja2en" class="qsub-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">日→英（英語当て）</button>
+          <button onclick="setQuizSubMode('cloze')" data-qsub="cloze" class="qsub-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 bg-slate-100 text-slate-700">例文穴埋め</button>
         </div>
       </div>
 
@@ -1803,6 +1795,7 @@ let appState = {
   filterType: "all",
   filterSec: 0,
   studyMode: "flashcard",
+  quizSubMode: "en2ja", // 'en2ja' | 'ja2en' | 'cloze'
   dueOnly: true,
   currentCardId: null,
   cardRevealed: false,
@@ -2192,29 +2185,168 @@ function renderStudyStage() {
             意味・例文・同意表現/反対表現を表示する
           </button>
         ` : `
-          ${renderDetailedExplanationHTML(item)}
-          ${renderSrsRatingButtonsHTML(item.id)}
-        `}
-      </div>
-    `;
-    return;
+// Strict separation helpers:
+// Japanese-only meaning extractor (removes any English words or English parenthetical notes)
+function getPureJapaneseMeaning(item) {
+  let m = String(item.meaning || "");
+  // Remove parenthetical notes containing Latin letters, e.g. (＝irrespective of), (on sale 特売で)
+  m = m.replace(/\([^)]*[A-Za-z][^)]*\)/g, "");
+  // Remove standalone English words/phrases separated by spaces or slashes
+  m = m.replace(/\b[A-Za-z][A-Za-z0-9\s\-'/]*\b/g, "");
+  // Clean up extra punctuation/spaces
+  m = m
+    .replace(/[／/]+/g, "／")
+    .replace(/\s*([：:、，。・])\s*/g, "$1")
+    .replace(/^[／\s、，・]+|[／\s、，・]+$/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return m || item.meaning;
+}
+
+// English-only term extractor (returns pure English term without Japanese text)
+function getPureEnglishTerm(item) {
+  let t = String(item.term || "");
+  // Remove any Japanese characters if present
+  t = t.replace(/[\u3000-\u303F\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]+/g, "").trim();
+  return t || item.term;
+}
+
+// Builds a cloze sentence with '____' from the item's parent sentence
+function buildClozeSentence(item) {
+  const parentSent = SENTENCES_DATA.find(s => s.id === item.sentId);
+  if (!parentSent) {
+    return `Please choose the correct English expression for: ${getPureJapaneseMeaning(item)}`;
+  }
+  const primaryTerm = getPureEnglishTerm(item).split("/")[0].trim();
+  const candidates = primaryTerm
+    .replace(/\(.*?\)/g, "")
+    .split(/\s+/)
+    .map(w => w.replace(/[^A-Za-z-]/g, ""))
+    .filter(w => w.length >= 3 && !["someone", "something", "oneself", "one's"].includes(w.toLowerCase()));
+
+  let clozeEn = parentSent.en;
+  let masked = false;
+  for (const cand of candidates) {
+    const stem = cand.length > 5 ? cand.slice(0, cand.length - 1) : cand;
+    const regex = new RegExp(`\\b${escapeRegExp(stem)}[a-zA-Z-]*\\b`, "i");
+    if (regex.test(clozeEn)) {
+      clozeEn = clozeEn.replace(regex, "________");
+      masked = true;
+      break;
+    }
+  }
+  if (!masked) {
+    // Fallback: mask a content word (6+ letters) in the sentence
+    const words = clozeEn.split(/\s+/);
+    const idx = words.findIndex(w => w.replace(/[^A-Za-z]/g, "").length >= 6);
+    if (idx !== -1) {
+      words[idx] = "________";
+      clozeEn = words.join(" ");
+    }
+  }
+  return clozeEn;
+}
+
+function escapeRegExp(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+let currentQuizCache = { key: null, choices: [] };
+function buildQuizChoices(targetItem, subMode) {
+  const cacheKey = `${targetItem.id}__${subMode}`;
+  if (currentQuizCache.key === cacheKey && currentQuizCache.choices.length === 4) {
+    return currentQuizCache.choices;
   }
 
-  // MODE 2: 4-CHOICE QUIZ
+  const sameTypePool = VOCAB_DATA.filter(v => v.id !== targetItem.id && v.type === targetItem.type);
+  const fallbackPool = VOCAB_DATA.filter(v => v.id !== targetItem.id);
+  const source = sameTypePool.length >= 3 ? sameTypePool : fallbackPool;
+
+  const distractors = [];
+  const usedLabels = new Set();
+
+  const formatLabel = (it) => {
+    if (subMode === "en2ja") {
+      return getPureJapaneseMeaning(it);
+    }
+    // Both 'ja2en' and 'cloze' require pure English options
+    return getPureEnglishTerm(it);
+  };
+
+  const correctLabel = formatLabel(targetItem);
+  usedLabels.add(correctLabel.toLowerCase());
+
+  for (const cand of [...source].sort(() => Math.random() - 0.5)) {
+    const lbl = formatLabel(cand);
+    if (lbl && !usedLabels.has(lbl.toLowerCase())) {
+      usedLabels.add(lbl.toLowerCase());
+      distractors.push({ label: lbl, isCorrect: false });
+      if (distractors.length === 3) break;
+    }
+  }
+
+  // Fallback if fewer than 3 distinct distractors found
+  if (distractors.length < 3) {
+    for (const cand of fallbackPool) {
+      const lbl = formatLabel(cand);
+      if (lbl && !usedLabels.has(lbl.toLowerCase())) {
+        usedLabels.add(lbl.toLowerCase());
+        distractors.push({ label: lbl, isCorrect: false });
+        if (distractors.length === 3) break;
+      }
+    }
+  }
+
+  const choices = [
+    { label: correctLabel, isCorrect: true },
+    ...distractors
+  ].sort(() => Math.random() - 0.5);
+
+  currentQuizCache = { key: cacheKey, choices };
+  return choices;
+}
+  // MODE 2: 4-CHOICE QUIZ (Strict separation: en2ja / ja2en / cloze)
   if (appState.studyMode === "quiz") {
-    const choices = buildQuizChoices(item);
+    const subMode = appState.quizSubMode || "en2ja";
+    const choices = buildQuizChoices(item, subMode);
     const parentSent = SENTENCES_DATA.find(s => s.id === item.sentId);
+
+    let promptBlockHTML = "";
+    if (subMode === "en2ja") {
+      promptBlockHTML = `
+        <div class="text-[11px] font-extrabold text-sky-600 uppercase tracking-wider">英→日：正しい日本語の意味を選択</div>
+        <h2 class="text-2xl font-extrabold text-slate-900">${escapeHtml(getPureEnglishTerm(item))}</h2>
+        <button onclick="speakText('${escapeAttr(getPureEnglishTerm(item))}')" class="touch-btn px-4 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
+          🔊 発音を聴く (${appState.accent})
+        </button>
+      `;
+    } else if (subMode === "ja2en") {
+      promptBlockHTML = `
+        <div class="text-[11px] font-extrabold text-purple-600 uppercase tracking-wider">日→英：該当する英語を選択</div>
+        <div class="text-lg font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl p-3 leading-snug">
+          ${escapeHtml(getPureJapaneseMeaning(item))}
+        </div>
+      `;
+    } else {
+      // 'cloze'
+      const clozeEn = buildClozeSentence(item);
+      promptBlockHTML = `
+        <div class="text-[11px] font-extrabold text-amber-600 uppercase tracking-wider">例文穴埋め：空欄（________）に入る英語を選択</div>
+        <p class="text-base font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 leading-relaxed text-left">
+          ${escapeHtml(clozeEn)}
+        </p>
+        ${parentSent ? `
+        <button onclick="speakText('${escapeAttr(parentSent.en)}')" class="touch-btn px-4 py-1.5 rounded-full bg-sky-600 text-white text-xs font-extrabold shadow-xs">
+          🔊 元の例文音声を聴く (${appState.accent})
+        </button>` : ""}
+      `;
+    }
 
     stage.innerHTML = `
       ${metaHeader}
       <div class="p-4 space-y-3.5">
-        <div class="text-center py-2 space-y-2">
-          <div class="text-[11px] font-extrabold text-sky-600 uppercase tracking-wider">最も適切な意味を選択してください</div>
-          <h2 class="text-2xl font-extrabold text-slate-900">${escapeHtml(item.term)}</h2>
-          <button onclick="speakText('${escapeAttr(item.term)}')" class="touch-btn px-4 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
-            🔊 音声ヒント (${appState.accent})
-          </button>
-          ${parentSent ? `<p class="text-xs text-slate-500 italic px-2 pt-1">収録例文: "${escapeHtml(parentSent.en)}"</p>` : ""}
+        <div class="text-center py-2 space-y-2.5">
+          ${promptBlockHTML}
         </div>
 
         <div class="space-y-2">
@@ -2232,7 +2364,7 @@ function renderStudyStage() {
             return `
               <button onclick="submitQuizChoice(${idx}, ${ch.isCorrect}, '${item.id}')" ${appState.quizAnswered ? "disabled" : ""} class="touch-btn w-full text-left p-3.5 rounded-2xl border-2 text-xs sm:text-sm font-bold transition-all ${btnClass}">
                 <span class="inline-block w-5 text-slate-400 font-extrabold">${idx + 1}.</span>
-                ${escapeHtml(ch.meaning)}
+                <span>${escapeHtml(ch.label)}</span>
               </button>
             `;
           }).join("")}
@@ -2247,86 +2379,6 @@ function renderStudyStage() {
       </div>
     `;
     return;
-  }
-
-  // MODE 3: LISTENING & SPELLING TYPING
-  if (appState.studyMode === "typing") {
-    stage.innerHTML = `
-      ${metaHeader}
-      <div class="p-4 space-y-3.5">
-        <div class="text-center py-2 space-y-2">
-          <div class="text-[11px] font-extrabold text-amber-600 uppercase tracking-wider">音声と日本語訳から英語を入力</div>
-          <div class="text-base font-extrabold text-slate-900 bg-slate-100 rounded-2xl p-3">
-            ${escapeHtml(item.meaning)}
-          </div>
-          <button onclick="speakText('${escapeAttr(item.term)}')" class="touch-btn px-5 py-2.5 rounded-full bg-sky-600 text-white text-xs font-extrabold shadow-xs">
-            🔊 もう一度音声を聴く (${appState.accent})
-          </button>
-        </div>
-
-        <div class="space-y-2">
-          <input id="typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
-            placeholder="ここに英語を入力..."
-            onkeydown="if(event.key==='Enter') checkTypingAnswer('${item.id}')"
-            class="w-full h-12 px-4 rounded-2xl border-2 border-slate-300 text-base font-bold text-slate-900 focus:outline-none focus:border-sky-500" />
-          ${!appState.typingAnswered ? `
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="revealTypingAnswer('${item.id}')" class="touch-btn py-3 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
-                答えを見る
-              </button>
-              <button onclick="checkTypingAnswer('${item.id}')" class="touch-btn py-3 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
-                回答を判定する
-              </button>
-            </div>
-          ` : ""}
-        </div>
-
-        <div id="typing-feedback"></div>
-      </div>
-    `;
-  }
-}
-
-function revealFlashcard() {
-  appState.cardRevealed = true;
-  const item = VOCAB_DATA.find(v => v.id === appState.currentCardId);
-  if (item) speakText(item.term);
-  renderStudyStage();
-}
-
-let currentQuizCache = { id: null, choices: [] };
-function buildQuizChoices(targetItem) {
-  if (currentQuizCache.id === targetItem.id && currentQuizCache.choices.length === 4) {
-    return currentQuizCache.choices;
-  }
-  const sameTypePool = VOCAB_DATA.filter(v => v.id !== targetItem.id && v.type === targetItem.type);
-  const fallbackPool = VOCAB_DATA.filter(v => v.id !== targetItem.id);
-  const source = sameTypePool.length >= 3 ? sameTypePool : fallbackPool;
-
-  const shuffled = [...source].sort(() => Math.random() - 0.5).slice(0, 3);
-  const choices = [
-    { meaning: targetItem.meaning, isCorrect: true },
-    ...shuffled.map(d => ({ meaning: d.meaning, isCorrect: false }))
-  ].sort(() => Math.random() - 0.5);
-
-  currentQuizCache = { id: targetItem.id, choices };
-  return choices;
-}
-
-function submitQuizChoice(idx, isCorrect, itemId) {
-  if (appState.quizAnswered) return;
-  appState.quizAnswered = true;
-  appState.quizChoiceIdx = idx;
-
-  const item = VOCAB_DATA.find(v => v.id === itemId);
-  if (item) speakText(item.term);
-
-  if (isCorrect) {
-    recordSrsResult(itemId, "good");
-    showToast("正解！習熟度がアップしました");
-  } else {
-    recordSrsResult(itemId, "again");
-    showToast("不正解：解説を確認しましょう");
   }
   renderStudyStage();
 }
@@ -2416,9 +2468,24 @@ function setStudyMode(mode) {
       btn.className = "touch-btn py-2 px-2 rounded-xl text-xs font-bold bg-slate-50 text-slate-600 border border-slate-200";
     }
   });
+  const subBar = document.getElementById("quiz-submode-bar");
+  if (subBar) {
+    subBar.classList.toggle("hidden", mode !== "quiz");
+  }
   appState.cardRevealed = false;
   appState.quizAnswered = false;
   appState.typingAnswered = false;
+  renderStudyStage();
+}
+
+function setQuizSubMode(subMode) {
+  appState.quizSubMode = subMode;
+  document.querySelectorAll(".qsub-btn").forEach(btn => {
+    const active = btn.dataset.qsub === subMode;
+    btn.className = `qsub-btn touch-btn px-2.5 py-1 rounded-xl text-xs font-extrabold shrink-0 ${active ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-700"}`;
+  });
+  appState.quizAnswered = false;
+  appState.quizChoiceIdx = null;
   renderStudyStage();
 }
 
